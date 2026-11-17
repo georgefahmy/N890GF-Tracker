@@ -1,5 +1,5 @@
 {
-  "_cached_at": 1794524034.0827231,
+  "_cached_at": 1794881299.324623,
   "icao": "KRHV",
   "data": {
     "icao": "KRHV",
@@ -85,8 +85,8 @@
         "name": "Santa Clara County",
         "brand": "",
         "phone": "N/A",
-        "notes": "Quote: 06-Nov",
-        "quote_date": "06-Nov",
+        "notes": "Quote: 16-Nov",
+        "quote_date": "16-Nov",
         "fuels": {
           "100UL_FS": {
             "price": 6.99,
@@ -95,13 +95,13 @@
             "label": "100UL Unleaded (Full-Serve)"
           },
           "94UL_SS": {
-            "price": 8.71,
+            "price": 8.46,
             "type": "94UL",
             "service": "Self-Serve",
             "label": "94UL Unleaded (Self-Serve)"
           },
           "94UL_FS": {
-            "price": 9.01,
+            "price": 8.76,
             "type": "94UL",
             "service": "Full-Serve",
             "label": "94UL Unleaded (Full-Serve)"

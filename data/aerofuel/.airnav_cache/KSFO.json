@@ -1,5 +1,5 @@
 {
-  "_cached_at": 1794524034.0818062,
+  "_cached_at": 1794881299.3236852,
   "icao": "KSFO",
   "data": {
     "icao": "KSFO",
@@ -124,8 +124,8 @@
         "name": "Signature Aviation",
         "brand": "independent",
         "phone": "N/A",
-        "notes": "independent \u2022 Quote: 11-Nov",
-        "quote_date": "11-Nov",
+        "notes": "independent \u2022 Quote: 14-Nov",
+        "quote_date": "14-Nov",
         "fuels": {
           "100LL_FS": {
             "price": 10.13,

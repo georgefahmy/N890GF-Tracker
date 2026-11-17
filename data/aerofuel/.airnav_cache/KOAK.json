@@ -1,5 +1,5 @@
 {
-  "_cached_at": 1794524034.082405,
+  "_cached_at": 1794881299.3242939,
   "icao": "KOAK",
   "data": {
     "icao": "KOAK",
@@ -130,8 +130,8 @@
         "name": "Signature Aviation",
         "brand": "independent",
         "phone": "N/A",
-        "notes": "independent \u2022 Quote: 11-Nov",
-        "quote_date": "11-Nov",
+        "notes": "independent \u2022 Quote: 17-Nov",
+        "quote_date": "17-Nov",
         "fuels": {
           "100LL_FS": {
             "price": 8.45,

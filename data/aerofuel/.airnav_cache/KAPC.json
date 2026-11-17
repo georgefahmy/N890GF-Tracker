@@ -1,5 +1,5 @@
 {
-  "_cached_at": 1794524034.0837371,
+  "_cached_at": 1794881299.326062,
   "icao": "KAPC",
   "data": {
     "icao": "KAPC",
@@ -108,8 +108,8 @@
         "name": "Atlantic Aviation",
         "brand": "Titan",
         "phone": "N/A",
-        "notes": "Titan \u2022 Quote: 06-Nov",
-        "quote_date": "06-Nov",
+        "notes": "Titan \u2022 Quote: 16-Nov",
+        "quote_date": "16-Nov",
         "fuels": {
           "100LL_SS": {
             "price": 7.16,
@@ -124,7 +124,7 @@
             "label": "100LL Avgas (Full-Serve)"
           },
           "JET_A": {
-            "price": 12.25,
+            "price": 11.74,
             "type": "Jet-A",
             "service": "Full-Serve",
             "label": "Jet-A Turbine Fuel (Full-Serve)"
