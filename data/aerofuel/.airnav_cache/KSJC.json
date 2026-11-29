@@ -1,5 +1,5 @@
 {
-  "_cached_at": 1794881299.324457,
+  "_cached_at": 1795979489.693439,
   "icao": "KSJC",
   "data": {
     "icao": "KSJC",
@@ -90,8 +90,8 @@
         "name": "Atlantic Aviation",
         "brand": "independent",
         "phone": "N/A",
-        "notes": "independent \u2022 Quote: 16-Nov",
-        "quote_date": "16-Nov",
+        "notes": "independent \u2022 Quote: 29-Nov",
+        "quote_date": "29-Nov",
         "fuels": {
           "100LL_FS": {
             "price": 12.17,
@@ -100,7 +100,7 @@
             "label": "100LL Avgas (Full-Serve)"
           },
           "JET_A": {
-            "price": 12.53,
+            "price": 12.43,
             "type": "Jet-A",
             "service": "Full-Serve",
             "label": "Jet-A Turbine Fuel (Full-Serve)"
@@ -111,8 +111,8 @@
         "name": "Signature Aviation",
         "brand": "independent",
         "phone": "N/A",
-        "notes": "independent \u2022 Quote: 14-Nov",
-        "quote_date": "14-Nov",
+        "notes": "independent \u2022 Quote: 28-Nov",
+        "quote_date": "28-Nov",
         "fuels": {
           "100LL_FS": {
             "price": 13.75,
@@ -121,7 +121,7 @@
             "label": "100LL Avgas (Full-Serve)"
           },
           "JET_A": {
-            "price": 12.48,
+            "price": 11.91,
             "type": "Jet-A",
             "service": "Full-Serve",
             "label": "Jet-A Turbine Fuel (Full-Serve)"

@@ -1,5 +1,5 @@
 {
-  "_cached_at": 1794881299.324179,
+  "_cached_at": 1795979489.693125,
   "icao": "KHAF",
   "data": {
     "icao": "KHAF",
@@ -53,8 +53,8 @@
         "name": "County of San Mateo (FBO)",
         "brand": "",
         "phone": "N/A",
-        "notes": "Quote: 26-Oct",
-        "quote_date": "26-Oct",
+        "notes": "Quote: 23-Nov",
+        "quote_date": "23-Nov",
         "fuels": {
           "100LL_SS": {
             "price": 7.19,

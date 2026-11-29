@@ -12,9 +12,12 @@
 set -euo pipefail
 
 # --- Configuration -------------------------------------------------------------
-SERVER="georgefahmy@192.168.68.89"
-REMOTE_DIR="/home/georgefahmy/Documents/n890gf_tracker/flask-tracker"
-SERVICE="flask-tracker"
+LAN_SERVER="georgefahmy@192.168.68.89"
+TUNNEL_SERVER="pi"
+SERVER="${DEPLOY_SERVER:-$TUNNEL_SERVER}"
+REMOTE_STACK_DIR="/media/georgefahmy/SSD1/apps/n890gf_tracker"
+REMOTE_DIR="${REMOTE_STACK_DIR}/repo"
+CONTAINER_NAME="n890gf-tracker"
 DOMAIN="https://log.n890gf.com"
 LOCAL_VENV="${HOME}/.virtualenvs/tracker/bin/python3"
 
@@ -99,8 +102,17 @@ fi
 
 # Pre-flight check SSH connectivity to the server
 if [[ "$DRY_RUN" = false ]]; then
-  if ! ssh -o ConnectTimeout=5 -o BatchMode=yes "$SERVER" "true" 2>/dev/null; then
-    error "Unable to establish SSH connection to $SERVER. Check network or SSH keys."
+  if [[ -n "${DEPLOY_SERVER:-}" ]]; then
+    if ! ssh -o ConnectTimeout=10 -o BatchMode=yes "$SERVER" "true" 2>/dev/null; then
+      error "Unable to establish SSH connection to $SERVER. Check network or SSH keys."
+      exit 1
+    fi
+  elif ssh -o ConnectTimeout=2 -o BatchMode=yes "$LAN_SERVER" "true" 2>/dev/null; then
+    SERVER="$LAN_SERVER"
+  elif ssh -o ConnectTimeout=10 -o BatchMode=yes "$TUNNEL_SERVER" "true" 2>/dev/null; then
+    SERVER="$TUNNEL_SERVER"
+  else
+    error "Unable to establish SSH connection to $LAN_SERVER or $TUNNEL_SERVER. Check network or SSH keys."
     exit 1
   fi
   success "SSH connection verified to $SERVER."
@@ -235,7 +247,7 @@ step "[5/6] Pushing code & deploying to production ($SERVER)..."
 
 if [[ "$DRY_RUN" = true ]]; then
   info "[DRY-RUN] git push origin $CURRENT_BRANCH"
-  info "[DRY-RUN] SSH into $SERVER, git pull --rebase, restart $SERVICE"
+  info "[DRY-RUN] SSH into $SERVER, git pull --rebase in $REMOTE_DIR, and run docker compose up -d --build in $REMOTE_STACK_DIR"
 else
   # Push local commits
   info "Pushing latest commits to GitHub..."
@@ -244,39 +256,37 @@ else
 
   # SSH to server and pull
   info "Updating production server..."
-  ssh -t "$SERVER" "bash -s" <<EOF
+  ssh "$SERVER" "bash -s" <<EOF
 set -euo pipefail
 cd "$REMOTE_DIR"
 
 echo "📥 Fast-forwarding server to latest commits from origin/$CURRENT_BRANCH..."
 git pull --rebase --autostash origin "$CURRENT_BRANCH"
 
-# Update Python dependencies if requirements.txt changed in latest commit
-REMOTE_VENV="../tracker/bin"
-if git diff --name-only HEAD@{1} HEAD | grep -q "requirements.txt"; then
-    echo "📦 requirements.txt updated - installing dependencies..."
-    if [ -x "\${REMOTE_VENV}/pip" ]; then
-        "\${REMOTE_VENV}/pip" install -q -r requirements.txt
+echo "🐳 Rebuilding and restarting $CONTAINER_NAME via Docker Compose..."
+cd "$REMOTE_STACK_DIR"
+docker compose up -d --build
+
+echo "🩺 Waiting for container health check..."
+HEALTHY=0
+LAST_STATUS="unknown"
+for i in \$(seq 1 30); do
+    LAST_STATUS="\$(docker inspect -f '{{if .State.Health}}{{.State.Health.Status}}{{else}}{{.State.Status}}{{end}}' "$CONTAINER_NAME" 2>/dev/null || echo "missing")"
+    if [[ "\$LAST_STATUS" == "healthy" || "\$LAST_STATUS" == "running" ]]; then
+        HEALTHY=1
+        break
     fi
-fi
+    if [[ "\$LAST_STATUS" == "unhealthy" || "\$LAST_STATUS" == "exited" || "\$LAST_STATUS" == "dead" ]]; then
+        break
+    fi
+    sleep 1
+done
 
-# Clean up stale Python bytecode
-find . -name "*.pyc" -delete 2>/dev/null || true
-
-echo "🔄 Restarting service: $SERVICE..."
-if sudo -n systemctl restart "$SERVICE" 2>/dev/null; then
-    echo "✅ Service restarted via sudo -n."
+if [[ "\$HEALTHY" -eq 1 ]]; then
+    echo "✅ Container $CONTAINER_NAME is \$LAST_STATUS!"
 else
-    echo "🔑 Sudo password required to restart $SERVICE:"
-    sudo systemctl restart "$SERVICE"
-fi
-
-# Check systemd status
-if systemctl is-active --quiet "$SERVICE"; then
-    echo "✅ Service $SERVICE is active and healthy!"
-else
-    echo "❌ Service $SERVICE failed to start! Last logs:"
-    journalctl -u "$SERVICE" -n 25 --no-pager
+    echo "❌ Container $CONTAINER_NAME failed health check (status: \$LAST_STATUS)! Last logs:"
+    docker logs --tail 30 "$CONTAINER_NAME" || true
     exit 1
 fi
 EOF
@@ -310,6 +320,7 @@ echo -e "${BOLD}${GREEN}======================================================${
 echo -e "  • ${BOLD}Branch:${NC}      $CURRENT_BRANCH"
 echo -e "  • ${BOLD}Commit:${NC}      $LATEST_COMMIT (\"$COMMIT_TITLE\")"
 echo -e "  • ${BOLD}Duration:${NC}    ${DURATION}s"
-echo -e "  • ${BOLD}Service:${NC}     $SERVICE (Active)"
+echo -e "  • ${BOLD}Server:${NC}      $SERVER"
+echo -e "  • ${BOLD}Container:${NC}   $CONTAINER_NAME (Docker on SSD)"
 echo -e "  • ${BOLD}Live URL:${NC}    $DOMAIN"
 echo ""

@@ -138,6 +138,27 @@ class TestIndexRoute:
             assert "mobile-tracker-bar" in html
             assert "logSheet" in html
             assert "toolsSheet" in html
+            assert 'id="ptr-container"' in html
+            assert 'id="ptr-indicator"' in html
+            assert "ptr-ring-fill" in html
+            assert "Pull down to refresh" in html
+            assert 'id="trackerMainContainer"' in html
+            assert 'id="ptrManualRefreshBtn"' in html
+            assert "pull_to_refresh.js" in html
+
+    def test_pull_to_refresh_static_asset(self, app, client):
+        with app.app_context():
+            response = client.get("/static/pull_to_refresh.js")
+            assert response.status_code == 200
+            js = response.data.decode("utf-8")
+            assert "touchstart" in js
+            assert "touchmove" in js
+            assert "touchend" in js
+            assert "ptr-container" in js
+            assert "strokeDashoffset" in js
+            assert "trackerMainContainer" in js
+            assert "nativeOverscroll" in js
+            assert "window.location.reload" in js
 
 
 # =============================================================================

@@ -1,5 +1,5 @@
 {
-  "_cached_at": 1794881299.325202,
+  "_cached_at": 1795979489.69392,
   "icao": "KCCR",
   "data": {
     "icao": "KCCR",
@@ -115,7 +115,7 @@
             "label": "94UL Unleaded (Full-Serve)"
           },
           "JET_A": {
-            "price": 7.85,
+            "price": 7.59,
             "type": "Jet-A",
             "service": "Full-Serve",
             "label": "Jet-A Turbine Fuel (Full-Serve)"
@@ -130,7 +130,7 @@
         "quote_date": null,
         "fuels": {
           "JET_A": {
-            "price": 6.68,
+            "price": 6.42,
             "type": "Jet-A",
             "service": "Full-Serve",
             "label": "Jet-A Turbine Fuel (Full-Serve)"

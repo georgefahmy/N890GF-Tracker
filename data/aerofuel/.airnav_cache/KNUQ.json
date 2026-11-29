@@ -1,5 +1,5 @@
 {
-  "_cached_at": 1794881299.324032,
+  "_cached_at": 1795979489.692971,
   "icao": "KNUQ",
   "data": {
     "icao": "KNUQ",
@@ -104,7 +104,7 @@
         "quote_date": null,
         "fuels": {
           "JET_A": {
-            "price": 11.34,
+            "price": 10.5,
             "type": "Jet-A",
             "service": "Full-Serve",
             "label": "Jet-A Turbine Fuel (Full-Serve)"

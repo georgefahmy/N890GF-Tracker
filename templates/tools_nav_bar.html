@@ -97,6 +97,7 @@ body.dark-mode .tools-nav-wrapper .btn-tool-item.active,
 .tools-nav-wrapper .btn-tool-analyzer    { border-left: 3px solid #ef4444 !important; }
 .tools-nav-wrapper .btn-tool-sky-art     { border-left: 3px solid #fac849 !important; }
 .tools-nav-wrapper .btn-tool-multi-stats { border-left: 3px solid #a855f7 !important; }
+.tools-nav-wrapper .btn-tool-wiring      { border-left: 3px solid #f59e0b !important; }
 .tools-nav-wrapper .btn-tool-gami        { border-left: 3px solid #f97316 !important; }
 .tools-nav-wrapper .btn-tool-fuel-est    { border-left: 3px solid #0dcaf0 !important; }
 .tools-nav-wrapper .btn-tool-oil         { border-left: 3px solid #14b8a6 !important; }
@@ -247,6 +248,9 @@ body.dark-mode .tools-dropdown-item.active,
         <a href="/multi_flight_stats" class="btn-tool-item btn-tool-multi-stats {{ 'active' if active_tool == 'multi_stats' else '' }}" title="Fleet Multi-Flight Statistics &amp; Trends">
             <span class="tool-emoji">📊</span> Multi-Stats
         </a>
+        <a href="/wiring" class="btn-tool-item btn-tool-wiring {{ 'active' if active_tool == 'wiring' else '' }}" title="Wiring Schematics, Pinouts &amp; PMAG Timing Map">
+            <span class="tool-emoji">⚡</span> Wiring
+        </a>
     </div>
 
     <!-- Mobile View: Collapsed Menu Button (< 992px) -->
@@ -280,6 +284,11 @@ body.dark-mode .tools-dropdown-item.active,
             <li>
                 <a class="tools-dropdown-item {{ 'active' if active_tool == 'multi_stats' else '' }}" href="/multi_flight_stats" style="border-left: 3px solid #a855f7;">
                     <span>📊</span> <span>Multi-Stats</span>
+                </a>
+            </li>
+            <li>
+                <a class="tools-dropdown-item {{ 'active' if active_tool == 'wiring' else '' }}" href="/wiring" style="border-left: 3px solid #f59e0b;">
+                    <span>⚡</span> <span>Wiring</span>
                 </a>
             </li>
         </ul>

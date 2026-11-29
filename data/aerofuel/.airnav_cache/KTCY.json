@@ -1,5 +1,5 @@
 {
-  "_cached_at": 1794881299.3254988,
+  "_cached_at": 1795979489.694207,
   "icao": "KTCY",
   "data": {
     "icao": "KTCY",
@@ -65,8 +65,8 @@
         "name": "Tracy Municipal Airport",
         "brand": "AVFUEL",
         "phone": "N/A",
-        "notes": "AVFUEL \u2022 Quote: 16-Nov",
-        "quote_date": "16-Nov",
+        "notes": "AVFUEL \u2022 Quote: 25-Nov",
+        "quote_date": "25-Nov",
         "fuels": {
           "100LL_SS": {
             "price": 6.23,

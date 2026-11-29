@@ -1,5 +1,5 @@
 {
-  "_cached_at": 1794881299.3242939,
+  "_cached_at": 1795979489.693247,
   "icao": "KOAK",
   "data": {
     "icao": "KOAK",
@@ -113,13 +113,13 @@
         "quote_date": null,
         "fuels": {
           "100LL_FS": {
-            "price": 8.59,
+            "price": 8.44,
             "type": "100LL",
             "service": "Full-Serve",
             "label": "100LL Avgas (Full-Serve)"
           },
           "JET_A": {
-            "price": 8.24,
+            "price": 7.99,
             "type": "Jet-A",
             "service": "Full-Serve",
             "label": "Jet-A Turbine Fuel (Full-Serve)"
@@ -130,8 +130,8 @@
         "name": "Signature Aviation",
         "brand": "independent",
         "phone": "N/A",
-        "notes": "independent \u2022 Quote: 17-Nov",
-        "quote_date": "17-Nov",
+        "notes": "independent \u2022 Quote: 28-Nov",
+        "quote_date": "28-Nov",
         "fuels": {
           "100LL_FS": {
             "price": 8.45,
@@ -140,7 +140,7 @@
             "label": "100LL Avgas (Full-Serve)"
           },
           "JET_A": {
-            "price": 9.29,
+            "price": 8.71,
             "type": "Jet-A",
             "service": "Full-Serve",
             "label": "Jet-A Turbine Fuel (Full-Serve)"
@@ -154,7 +154,7 @@
         }
       }
     ],
-    "best_price": 8.45,
+    "best_price": 8.44,
     "primary_fuel": "100LL",
     "fuels_available": [
       "100LL",

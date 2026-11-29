@@ -15,9 +15,140 @@
     <link rel="manifest" href="/static/icons/site.webmanifest">
     {% include 'dark_mode.html' %}
     <style>
+        html, body {
+            overscroll-behavior-y: contain;
+        }
         body {
             background-color: #f8f9fa;
             padding-top: 56px;
+        }
+        #ptr-container {
+            position: fixed;
+            top: 56px;
+            left: 0;
+            right: 0;
+            height: 112px;
+            z-index: 1045;
+            pointer-events: none;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+        }
+        #ptr-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            height: 38px;
+            padding: 0 0.95rem 0 0.65rem;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            white-space: nowrap;
+            background: rgba(255, 255, 255, 0.97);
+            color: #0f172a;
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transform: translate3d(0, -46px, 0);
+            opacity: 0;
+            will-change: transform, opacity;
+        }
+        .ptr-visual {
+            position: relative;
+            width: 22px;
+            height: 22px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .ptr-ring {
+            position: absolute;
+            inset: 0;
+            transform: rotate(-90deg);
+        }
+        .ptr-ring-track {
+            stroke: rgba(100, 116, 139, 0.28);
+        }
+        .ptr-ring-fill {
+            stroke: #0284c7;
+            stroke-dasharray: 59.69;
+            stroke-dashoffset: 59.69;
+        }
+        #ptr-indicator .ptr-icon {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.78rem;
+            line-height: 1;
+            color: #0284c7;
+        }
+        body.dark-mode #ptr-indicator {
+            background: rgba(30, 41, 59, 0.97);
+            color: #f8fafc !important;
+            border-color: rgba(255, 255, 255, 0.18);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+        }
+        body.dark-mode #ptr-indicator .ptr-text {
+            color: #f8fafc !important;
+        }
+        body.dark-mode #ptr-indicator .ptr-icon {
+            color: #38bdf8 !important;
+        }
+        body.dark-mode #ptr-indicator .ptr-ring-track {
+            stroke: rgba(148, 163, 184, 0.25);
+        }
+        body.dark-mode #ptr-indicator .ptr-ring-fill {
+            stroke: #38bdf8;
+        }
+        #ptr-indicator.ptr-ready {
+            border-color: #0284c7;
+            color: #0284c7;
+            box-shadow: 0 6px 22px rgba(2, 132, 199, 0.26);
+        }
+        body.dark-mode #ptr-indicator.ptr-ready {
+            border-color: #38bdf8;
+            box-shadow: 0 8px 24px rgba(56, 189, 248, 0.3);
+        }
+        body.dark-mode #ptr-indicator.ptr-ready .ptr-text,
+        body.dark-mode #ptr-indicator.ptr-ready .ptr-icon {
+            color: #38bdf8 !important;
+        }
+        #ptr-indicator.ptr-animating {
+            transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+        }
+        #ptr-indicator.ptr-refreshing .ptr-ring {
+            animation: ptr-ring-spin 0.8s linear infinite;
+        }
+        #ptr-indicator.ptr-refreshing .ptr-ring-fill {
+            stroke-dashoffset: 18 !important;
+        }
+        #ptr-indicator.ptr-refreshing .ptr-icon {
+            opacity: 0;
+        }
+        #trackerMainContainer.ptr-pulling {
+            will-change: transform;
+        }
+        #trackerMainContainer.ptr-page-animating {
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes ptr-ring-spin {
+            from { transform: rotate(-90deg); }
+            to { transform: rotate(270deg); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            #ptr-indicator.ptr-animating {
+                transition: none;
+            }
+            #ptr-indicator.ptr-refreshing .ptr-ring {
+                animation: none;
+            }
+            #trackerMainContainer.ptr-page-animating {
+                transition: none;
+            }
         }
         .navbar {
             position: fixed;
@@ -861,6 +992,9 @@
                         </div>
                         <div class="border-top pt-2 mt-2">
                             <a href="/multi_flight_stats" class="btn btn-sm btn-outline-primary w-100"><i class="bi bi-bar-chart"></i> Multi-Flight Telemetry Stats</a>
+                            <button type="button" id="ptrManualRefreshBtn" class="btn btn-sm btn-outline-secondary w-100 mt-2" onclick="window.location.reload()">
+                                <i class="bi bi-arrow-clockwise"></i> Refresh Page
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -874,7 +1008,20 @@
     </div>
 </nav>
 
-<div class="container">
+<div id="ptr-container" class="ptr-container" aria-hidden="true">
+    <div id="ptr-indicator" class="ptr-indicator" role="status" aria-live="polite">
+        <span class="ptr-visual" aria-hidden="true">
+            <svg class="ptr-ring" viewBox="0 0 24 24" width="22" height="22">
+                <circle class="ptr-ring-track" cx="12" cy="12" r="9.5" fill="none" stroke-width="2.2"></circle>
+                <circle class="ptr-ring-fill" cx="12" cy="12" r="9.5" fill="none" stroke-width="2.2" stroke-linecap="round"></circle>
+            </svg>
+            <span class="ptr-icon"><i class="bi bi-arrow-down"></i></span>
+        </span>
+        <span class="ptr-text">Pull down to refresh</span>
+    </div>
+</div>
+
+<div id="trackerMainContainer" class="container">
     <div class="sticky-action-bar">
         <div class="action-hub-card">
                 <!-- Group 1: Primary Logging Operations -->
@@ -2200,6 +2347,13 @@
                     <span class="tool-desc">GPS flight track artwork</span>
                 </a>
             </div>
+            <div class="col">
+                <a href="/wiring" class="mobile-tool-card wiring-card" style="border-left: 3px solid #f59e0b;">
+                    <span class="tool-icon">⚡</span>
+                    <span class="tool-name">Wiring &amp; PMAG</span>
+                    <span class="tool-desc">Schematics, pinouts &amp; timing map</span>
+                </a>
+            </div>
         </div>
 
         <div class="small fw-bold text-uppercase text-muted mb-2 px-1 border-top pt-2" style="font-size: 0.68rem; letter-spacing: 0.05em;">
@@ -2327,6 +2481,7 @@
     });
 </script>
 <script src="{{ url_for('static', filename='index.js') }}"></script>
+<script src="{{ url_for('static', filename='pull_to_refresh.js') }}"></script>
 <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
 </body>
 </html>

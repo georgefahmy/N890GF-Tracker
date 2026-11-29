@@ -1,5 +1,5 @@
 {
-  "_cached_at": 1794881299.3238661,
+  "_cached_at": 1795979489.692784,
   "icao": "KHWD",
   "data": {
     "icao": "KHWD",
@@ -95,8 +95,8 @@
         "name": "APP Jet Center Hayward",
         "brand": "Titan",
         "phone": "N/A",
-        "notes": "Titan \u2022 Quote: 11-Nov",
-        "quote_date": "11-Nov",
+        "notes": "Titan \u2022 Quote: 24-Nov",
+        "quote_date": "24-Nov",
         "fuels": {
           "100LL_FS": {
             "price": 8.59,
@@ -132,7 +132,7 @@
             "label": "100LL Avgas (Full-Serve)"
           },
           "JET_A": {
-            "price": 8.58,
+            "price": 7.99,
             "type": "Jet-A",
             "service": "Full-Serve",
             "label": "Jet-A Turbine Fuel (Full-Serve)"
