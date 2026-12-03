@@ -1,5 +1,5 @@
 {
-  "_cached_at": 1788202652.260896,
+  "_cached_at": 1796322295.4101882,
   "icao": "KAOV",
   "data": {
     "icao": "KAOV",
@@ -53,8 +53,8 @@
         "name": "City of Ava, Missouri",
         "brand": "Phillips 66",
         "phone": "N/A",
-        "notes": "Phillips 66 \u2022 Quote: 26-Aug",
-        "quote_date": "26-Aug",
+        "notes": "Phillips 66 \u2022 Quote: 20-Nov",
+        "quote_date": "20-Nov",
         "fuels": {
           "100LL_SS": {
             "price": 5.95,

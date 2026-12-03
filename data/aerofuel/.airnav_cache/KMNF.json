@@ -1,5 +1,5 @@
 {
-  "_cached_at": 1787787831.5741298,
+  "_cached_at": 1796322295.4092662,
   "icao": "KMNF",
   "data": {
     "icao": "KMNF",
@@ -13,8 +13,20 @@
     "lon": -91.7145,
     "elevation_ft": 1181,
     "tower": false,
+    "tower_freq": null,
     "ctaf_freq": 122.8,
     "unicom_freq": 122.8,
+    "weather_freq": null,
+    "weather_type": null,
+    "weather_desc": null,
+    "approach_freq": null,
+    "approach_desc": null,
+    "departure_freq": null,
+    "departure_desc": null,
+    "ground_freq": null,
+    "ground_desc": null,
+    "clearance_freq": null,
+    "clearance_desc": null,
     "frequencies": [
       {
         "type": "CNTR",
@@ -41,11 +53,11 @@
         "name": "City of Mountain View (FBO)",
         "brand": "",
         "phone": "N/A",
-        "notes": "Quote: 07-Aug",
-        "quote_date": "07-Aug",
+        "notes": "Quote: 20-Nov",
+        "quote_date": "20-Nov",
         "fuels": {
           "100LL_SS": {
-            "price": 5.75,
+            "price": 6.0,
             "type": "100LL",
             "service": "Self-Serve",
             "label": "100LL Avgas (Self-Serve)"
@@ -53,13 +65,15 @@
         }
       }
     ],
-    "best_price": 5.75,
+    "best_price": 6.0,
     "primary_fuel": "100LL",
     "fuels_available": [
       "100LL"
     ],
     "last_updated": "2026-08-26",
     "source": "AirNav Local Fuel",
+    "raw_ident": "KMNF",
+    "airport_ref": "20533",
     "fetched_at": "2026-08-26T23:43:51Z"
   }
 }
