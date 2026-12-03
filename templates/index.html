@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#212529">
     <title>N890GF - Aircraft Maintenance & Flight Log</title>
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -18,16 +19,35 @@
         html, body {
             overscroll-behavior-y: contain;
         }
+        html {
+            background-color: #f8f9fa;
+            scroll-padding-top: calc(64px + env(safe-area-inset-top, 0px));
+        }
+        html:has(body.dark-mode) {
+            background-color: #121212;
+        }
         body {
             background-color: #f8f9fa;
-            padding-top: 56px;
+            padding-top: calc(56px + env(safe-area-inset-top, 0px));
+            overflow-wrap: break-word;
+        }
+        #trackerMainContainer {
+            padding-left: max(0.75rem, env(safe-area-inset-left, 0px));
+            padding-right: max(0.75rem, env(safe-area-inset-right, 0px));
+        }
+        @media (min-width: 600px) and (max-width: 991.98px) {
+            #trackerMainContainer {
+                max-width: 100%;
+            }
         }
         #ptr-container {
             position: fixed;
-            top: 56px;
+            top: calc(56px + env(safe-area-inset-top, 0px));
             left: 0;
             right: 0;
             height: 112px;
+            padding-left: env(safe-area-inset-left, 0px);
+            padding-right: env(safe-area-inset-right, 0px);
             z-index: 1045;
             pointer-events: none;
             overflow: hidden;
@@ -153,13 +173,41 @@
         .navbar {
             position: fixed;
             top: 0;
+            left: 0;
+            right: 0;
             width: 100%;
             z-index: 1050;
+            padding-top: calc(0.45rem + env(safe-area-inset-top, 0px));
+            padding-bottom: 0.45rem;
+            padding-left: env(safe-area-inset-left, 0px);
+            padding-right: env(safe-area-inset-right, 0px);
+        }
+        .tracker-navbar-inner {
+            gap: 0.45rem;
+            flex-wrap: nowrap;
+        }
+        @media (max-width: 575.98px) {
+            .navbar-brand {
+                font-size: 1rem;
+                margin-right: 0.25rem;
+                white-space: nowrap;
+            }
+            .navbar-hobbs {
+                font-size: 0.82rem;
+            }
+            .tracker-navbar-inner .btn-sm {
+                padding: 0.28rem 0.5rem;
+                font-size: 0.8rem;
+            }
+            .tracker-navbar-inner > .d-flex,
+            .tracker-navbar-inner .d-flex.gap-2 {
+                gap: 0.35rem !important;
+            }
         }
         /* Modern Sticky Action Bar & Action Hub */
         .sticky-action-bar {
             position: sticky;
-            top: 56px;
+            top: calc(56px + env(safe-area-inset-top, 0px));
             background-color: rgba(248, 249, 250, 0.96);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
@@ -354,8 +402,21 @@
 
         @media (max-width: 1199.98px) {
             .action-hub-card {
-                justify-content: center;
-                gap: 0.4rem;
+                justify-content: flex-start;
+                padding: 0.4rem 0.55rem;
+                gap: 0.35rem 0.5rem;
+            }
+            .tools-pages-section {
+                min-width: 0;
+                max-width: 100%;
+            }
+        }
+        @media (max-width: 1199.98px), (max-height: 740px) {
+            .sticky-action-bar {
+                position: static;
+                margin-bottom: 0.85rem;
+                padding-top: 0.45rem;
+                padding-bottom: 0.45rem;
             }
         }
         .status-overdue { color: #dc3545; font-weight: bold; }
@@ -365,8 +426,23 @@
         .card { box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
 
         /* ==========================================================================
-           MODERN AVIONICS STATUS HUD CARDS
+           MODERN AVIONICS STATUS HUD CARDS (CSS Grid + Container Queries)
            ========================================================================== */
+        .hud-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.65rem;
+        }
+        @media (min-width: 740px) {
+            .hud-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 0.85rem;
+            }
+        }
+        .hud-card-slot {
+            container: hud-card / inline-size;
+            min-width: 0;
+        }
         .status-hud-card {
             background: #ffffff;
             border: 1px solid #e2e8f0;
@@ -380,6 +456,7 @@
             flex-direction: column;
             justify-content: space-between;
             min-height: 112px;
+            height: 100%;
         }
 
         .status-hud-card:hover {
@@ -427,6 +504,8 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 0.35rem;
+            flex-wrap: wrap;
             margin-bottom: 0.35rem;
         }
 
@@ -440,6 +519,7 @@
             align-items: center;
             gap: 0.35rem;
             margin: 0;
+            min-width: 0;
         }
 
         .hud-pill {
@@ -450,6 +530,10 @@
             letter-spacing: 0.03em;
             text-transform: uppercase;
             line-height: 1.2;
+            white-space: nowrap;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
         }
 
         .hud-pill-ok {
@@ -582,6 +666,8 @@
             background-color: #ffffff;
             color: #121212;
             border: 1px solid #dee2e6;
+            min-width: min(290px, calc(100dvw - 1.5rem));
+            max-width: calc(100dvw - 1.5rem);
         }
         .stats-dropdown-menu .stats-label {
             color: #495057;
@@ -592,10 +678,9 @@
             font-weight: 700;
         }
 
-        /* Prevent Hobbs/Tach wrapping */
+        /* Prevent Hobbs/Tach wrapping without forcing wide min-widths */
         .no-wrap-col {
             white-space: nowrap;
-            min-width: 140px;
         }
 
         .database-download-button {
@@ -648,16 +733,11 @@
             display: none;
         }
 
-        @media (max-width: 768px) {
+        @media (max-width: 767.98px) {
             .ff-mobile-btn {
                 display: inline-block;
                 width: 100%; /* Make it big and tappable */
                 margin-top: 10px;
-            }
-
-            /* Adjust body padding for mobile sticky bar */
-            body {
-                padding-top: 70px;
             }
 
             /* Make table fonts slightly smaller for mobile fit */
@@ -695,10 +775,391 @@
         }
 
         /* ==========================================================================
+           CONTAINER QUERIES FOR HUD CARDS & RESPONSIVE TABLES
+           ========================================================================== */
+        @container hud-card (inline-size < 225px) {
+            .status-hud-card {
+                padding: 0.7rem 0.75rem;
+                min-height: 104px;
+                border-radius: 12px;
+            }
+            .hud-header {
+                gap: 0.25rem;
+                margin-bottom: 0.3rem;
+            }
+            .hud-title {
+                font-size: 0.66rem;
+                letter-spacing: 0.04em;
+                gap: 0.25rem;
+            }
+            .hud-pill {
+                font-size: 0.6rem;
+                padding: 2px 6px;
+            }
+            .hud-value {
+                font-size: clamp(0.92rem, 0.85rem + 0.5cqi, 1.08rem);
+                line-height: 1.2;
+            }
+            .hud-subtext {
+                font-size: 0.67rem;
+                line-height: 1.25;
+            }
+        }
+
+        @media (max-width: 699.98px) {
+            .logs-tabs-bar > .nav-item {
+                flex: 1 1 0;
+                text-align: center;
+            }
+            .logs-tabs-bar .nav-link {
+                width: 100%;
+                padding: 0.5rem 0.35rem;
+                font-size: 0.86rem;
+                white-space: nowrap;
+            }
+            .logs-tabs-bar > .logs-toolbar-item {
+                flex: 1 0 100%;
+                margin-left: 0 !important;
+                padding: 0.5rem 0.15rem !important;
+                justify-content: space-between;
+            }
+            #myTabContent {
+                padding: 0.65rem !important;
+            }
+        }
+
+        .log-table-wrapper {
+            container: log-table / inline-size;
+            max-inline-size: 100%;
+        }
+
+        @container log-table (inline-size >= 580px) and (inline-size < 920px) {
+            .log-table-wrapper .table {
+                font-size: 0.84rem;
+            }
+            .log-table-wrapper .table th,
+            .log-table-wrapper .table td {
+                padding: 0.45rem 0.45rem;
+            }
+            .log-table-wrapper thead th {
+                position: sticky;
+                top: 0;
+                z-index: 2;
+            }
+        }
+
+        @container log-table (inline-size < 580px) {
+            .log-table-wrapper {
+                overflow-x: visible;
+            }
+            .log-table-wrapper table,
+            .log-table-wrapper tbody {
+                display: block;
+                width: 100%;
+            }
+            .log-table-wrapper thead {
+                display: none;
+            }
+            .log-table-wrapper tbody {
+                display: flex;
+                flex-direction: column;
+                gap: 0.35rem;
+            }
+            .log-table-wrapper tbody tr {
+                border: 1px solid #dee2e6;
+                border-radius: 9px;
+                padding: 0.4rem 0.55rem;
+                background: #ffffff;
+                box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+            }
+            body.dark-mode .log-table-wrapper tbody tr {
+                background: #24262b !important;
+                border-color: #363940 !important;
+            }
+            .log-table-wrapper tbody td {
+                border: 0 !important;
+                padding: 0 !important;
+                background: transparent !important;
+                box-shadow: none !important;
+                --bs-table-bg-type: transparent;
+                min-width: 0;
+            }
+            .log-table-wrapper .action-btns {
+                min-width: 0;
+            }
+            .log-table-wrapper .log-cell-actions .btn {
+                padding: 0.14rem 0.4rem;
+                font-size: 0.72rem;
+                line-height: 1.25;
+                min-height: 26px;
+            }
+
+            /* Flight Log compact card */
+            #flightTable tbody tr {
+                display: grid;
+                grid-template-columns: repeat(6, minmax(0, 1fr));
+                gap: 0.25rem 0.35rem;
+                align-items: center;
+            }
+            #flightTable tbody td:nth-child(1) {
+                grid-column: 1 / 3;
+                grid-row: 1;
+                font-weight: 700;
+                font-size: 0.8rem;
+            }
+            #flightTable tbody td:nth-child(1) .badge {
+                display: none;
+            }
+            #flightTable tbody td:nth-child(2) {
+                grid-column: 3 / 5;
+                grid-row: 1;
+                justify-self: start;
+                font-weight: 700;
+                font-size: 0.82rem;
+            }
+            #flightTable tbody td:nth-child(7) {
+                grid-column: 5 / 7;
+                grid-row: 1;
+                justify-self: end;
+                display: flex;
+                align-items: center;
+                gap: 0.22rem;
+                padding-top: 0 !important;
+                border-top: 0 !important;
+            }
+            #flightTable tbody td:nth-child(3) {
+                grid-column: 1 / 3;
+                grid-row: 2;
+            }
+            #flightTable tbody td:nth-child(4) {
+                grid-column: 3 / 5;
+                grid-row: 2;
+            }
+            #flightTable tbody td:nth-child(5) {
+                grid-column: 5 / 7;
+                grid-row: 2;
+            }
+            #flightTable tbody td:nth-child(3),
+            #flightTable tbody td:nth-child(4),
+            #flightTable tbody td:nth-child(5) {
+                background: rgba(148, 163, 184, 0.11) !important;
+                border-radius: 6px;
+                padding: 0.16rem 0.35rem !important;
+                font-size: 0.74rem;
+                line-height: 1.2;
+                white-space: nowrap;
+            }
+            #flightTable tbody td:nth-child(3)::before,
+            #flightTable tbody td:nth-child(4)::before,
+            #flightTable tbody td:nth-child(5)::before {
+                content: attr(data-label) " ";
+                display: inline;
+                font-size: 0.58rem;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.03em;
+                color: #64748b;
+            }
+            #flightTable tbody td:nth-child(6) {
+                grid-column: 1 / -1;
+                grid-row: 3;
+                font-size: 0.76rem;
+                line-height: 1.25;
+                color: #475569;
+                white-space: normal;
+                overflow-wrap: break-word;
+            }
+            #flightTable tbody td:nth-child(6):empty {
+                display: none;
+            }
+
+            /* Maintenance Log compact card */
+            #mxTable tbody tr {
+                display: grid;
+                grid-template-columns: repeat(6, minmax(0, 1fr));
+                gap: 0.22rem 0.35rem;
+                align-items: center;
+            }
+            #mxTable tbody td:nth-child(1) {
+                grid-column: 1 / 3;
+                grid-row: 1;
+                font-weight: 700;
+                font-size: 0.8rem;
+            }
+            #mxTable tbody td:nth-child(3) {
+                grid-column: 3 / 5;
+                grid-row: 1;
+                justify-self: start;
+            }
+            #mxTable tbody td:nth-child(7) {
+                grid-column: 5 / 7;
+                grid-row: 1;
+                justify-self: end;
+                display: flex;
+                align-items: center;
+                gap: 0.22rem;
+                padding-top: 0 !important;
+                border-top: 0 !important;
+            }
+            #mxTable tbody td:nth-child(2) {
+                grid-column: 1 / 3;
+                grid-row: 2;
+                font-weight: 600;
+                font-size: 0.78rem;
+            }
+            #mxTable tbody td:nth-child(4) {
+                grid-column: 3 / 5;
+                grid-row: 2;
+            }
+            #mxTable tbody td:nth-child(5) {
+                grid-column: 5 / 7;
+                grid-row: 2;
+            }
+            #mxTable tbody td:nth-child(4),
+            #mxTable tbody td:nth-child(5) {
+                background: rgba(148, 163, 184, 0.11) !important;
+                border-radius: 6px;
+                padding: 0.16rem 0.35rem !important;
+                font-size: 0.74rem;
+                line-height: 1.2;
+                white-space: nowrap;
+            }
+            #mxTable tbody td:nth-child(4)::before,
+            #mxTable tbody td:nth-child(5)::before {
+                content: attr(data-label) " ";
+                display: inline;
+                font-size: 0.58rem;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.03em;
+                color: #64748b;
+            }
+            #mxTable tbody td:nth-child(6) {
+                grid-column: 1 / -1;
+                grid-row: 3;
+                font-size: 0.76rem;
+                line-height: 1.25;
+                color: #475569;
+                white-space: normal;
+                overflow-wrap: break-word;
+            }
+            #mxTable tbody td:nth-child(6):empty {
+                display: none;
+            }
+
+            /* Fuel Log compact card */
+            #fuelTable tbody tr {
+                display: grid;
+                grid-template-columns: repeat(6, minmax(0, 1fr));
+                gap: 0.22rem 0.35rem;
+                align-items: center;
+            }
+            #fuelTable tbody td:nth-child(1) {
+                grid-column: 1 / 3;
+                grid-row: 1;
+                font-weight: 700;
+                font-size: 0.8rem;
+            }
+            #fuelTable tbody td:nth-child(6) {
+                grid-column: 3 / 5;
+                grid-row: 1;
+                justify-self: start;
+                font-weight: 700;
+                font-size: 0.85rem;
+                color: #198754;
+            }
+            #fuelTable tbody td:nth-child(9) {
+                grid-column: 5 / 7;
+                grid-row: 1;
+                justify-self: end;
+                display: flex;
+                align-items: center;
+                gap: 0.22rem;
+                padding-top: 0 !important;
+                border-top: 0 !important;
+            }
+            #fuelTable tbody td:nth-child(2) {
+                grid-column: 1 / 3;
+                grid-row: 2;
+            }
+            #fuelTable tbody td:nth-child(3) {
+                grid-column: 3 / 5;
+                grid-row: 2;
+            }
+            #fuelTable tbody td:nth-child(4) {
+                grid-column: 5 / 7;
+                grid-row: 2;
+            }
+            #fuelTable tbody td:nth-child(5) {
+                grid-column: 1 / 3;
+                grid-row: 3;
+            }
+            #fuelTable tbody td:nth-child(7) {
+                grid-column: 3 / 5;
+                grid-row: 3;
+            }
+            #fuelTable tbody td:nth-child(8) {
+                grid-column: 5 / 7;
+                grid-row: 3;
+            }
+            #fuelTable tbody td:nth-child(2),
+            #fuelTable tbody td:nth-child(3),
+            #fuelTable tbody td:nth-child(4),
+            #fuelTable tbody td:nth-child(5),
+            #fuelTable tbody td:nth-child(7),
+            #fuelTable tbody td:nth-child(8) {
+                background: rgba(148, 163, 184, 0.11) !important;
+                border-radius: 6px;
+                padding: 0.16rem 0.35rem !important;
+                font-size: 0.74rem;
+                line-height: 1.2;
+                white-space: nowrap;
+            }
+            #fuelTable tbody td:nth-child(2)::before,
+            #fuelTable tbody td:nth-child(3)::before,
+            #fuelTable tbody td:nth-child(4)::before,
+            #fuelTable tbody td:nth-child(5)::before,
+            #fuelTable tbody td:nth-child(7)::before,
+            #fuelTable tbody td:nth-child(8)::before {
+                content: attr(data-label) " ";
+                display: inline;
+                font-size: 0.58rem;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.03em;
+                color: #64748b;
+            }
+
+            body.dark-mode .log-table-wrapper tbody td::before {
+                color: #94a3b8 !important;
+            }
+            body.dark-mode #flightTable tbody td:nth-child(6),
+            body.dark-mode #mxTable tbody td:nth-child(6) {
+                color: #cbd5e1 !important;
+            }
+            body.dark-mode #fuelTable tbody td:nth-child(6) {
+                color: #34d399 !important;
+            }
+        }
+
+        @media (pointer: coarse) {
+            .log-cell-actions .btn {
+                min-height: 28px;
+            }
+            .navbar .btn {
+                min-height: 36px;
+            }
+            .logs-tabs-bar .nav-link,
+            .mobile-tracker-btn {
+                min-height: 44px;
+            }
+        }
+
+        /* ==========================================================================
            MOBILE FLOATING ACTION BAR & BOTTOM DRAWERS (AeroFuel IQ Style)
            ========================================================================== */
         /* By default on desktop / larger screens, completely hide mobile dock and bottom sheets */
-        @media (min-width: 769px) {
+        @media (min-width: 768px) {
             #mobile-tracker-bar,
             .mobile-sheet-backdrop,
             .mobile-bottom-sheet {
@@ -706,15 +1167,19 @@
             }
         }
 
-        @media (max-width: 768px) {
+        @media (max-width: 767.98px) {
             /* Hide top cluttered sticky bar on mobile */
             .sticky-action-bar {
                 display: none !important;
             }
 
+            html {
+                scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+            }
+
             body {
-                padding-top: 60px;
-                padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+                padding-top: calc(60px + env(safe-area-inset-top, 0px));
+                padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
             }
 
             /* Mobile Floating Dock */
@@ -722,10 +1187,10 @@
                 display: flex !important;
                 position: fixed;
                 bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-                left: 12px;
-                right: 12px;
+                left: max(12px, env(safe-area-inset-left, 0px));
+                right: max(12px, env(safe-area-inset-right, 0px));
                 margin: 0 auto;
-                max-width: 440px;
+                max-width: 460px;
                 height: 52px;
                 z-index: 1045;
                 align-items: center;
@@ -836,9 +1301,19 @@
                 transform: translateY(100%);
                 transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
                 max-height: 85vh;
+                max-height: 85dvh;
                 overflow-y: auto;
                 -webkit-overflow-scrolling: touch;
+                padding-left: env(safe-area-inset-left, 0px);
+                padding-right: env(safe-area-inset-right, 0px);
                 padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+            }
+
+            @media (min-width: 560px) and (max-width: 767.98px) {
+                .mobile-bottom-sheet {
+                    max-width: 600px;
+                    margin-inline: auto;
+                }
             }
 
             .mobile-bottom-sheet.active {
@@ -942,16 +1417,16 @@
 <body>
 
 <nav class="navbar navbar-expand navbar-dark bg-dark">
-    <div class="container-fluid">
+    <div class="container-fluid tracker-navbar-inner">
         <a class="navbar-brand" href="#">✈️ N890GF</a>
         <div class="d-flex align-items-center ms-auto gap-2 gap-sm-3">
-            <span class="text-white fw-bold me-1">Hobbs: <span class="text-info">{{ "%.1f"|format(total_hobbs) }}</span></span>
+            <span class="navbar-hobbs text-white fw-bold text-nowrap me-1">Hobbs: <span class="text-info">{{ "%.1f"|format(total_hobbs) }}</span></span>
 
             <div class="dropdown">
                 <button class="btn btn-outline-light btn-sm dropdown-toggle d-flex align-items-center gap-1" type="button" id="statsMenuBtn" data-bs-toggle="dropdown" aria-expanded="false">
                     📊 Stats
                 </button>
-                <div class="dropdown-menu dropdown-menu-end p-3 shadow-lg stats-dropdown-menu" aria-labelledby="statsMenuBtn" style="min-width: 290px; z-index: 1060;">
+                <div class="dropdown-menu dropdown-menu-end p-3 shadow-lg stats-dropdown-menu" aria-labelledby="statsMenuBtn" style="z-index: 1060;">
                     <h6 class="dropdown-header text-primary px-0 mb-2 border-bottom pb-2 fw-bold fs-6">Aircraft Stats Summary</h6>
                     <div class="d-flex flex-column gap-2 small">
                         <div class="d-flex justify-content-between">
@@ -1001,8 +1476,11 @@
             </div>
 
             <div class="d-flex gap-2">
-                <button id="themeToggle" class="btn btn-sm btn-outline-light" title="Toggle Theme">🌙</button>
-                <a href="/logout" class="btn btn-sm btn-outline-light">Logout</a>
+                <button id="themeToggle" class="btn btn-sm btn-outline-light" title="Toggle Theme" aria-label="Toggle dark mode">🌙</button>
+                <a href="/logout" class="btn btn-sm btn-outline-light navbar-logout-btn d-inline-flex align-items-center gap-1" aria-label="Logout" title="Logout">
+                    <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+                    <span class="d-none d-sm-inline">Logout</span>
+                </a>
             </div>
         </div>
     </div>
@@ -1065,10 +1543,10 @@
         </div>
     </div>
 
-    <!-- Modernized Avionics Status HUD Cards (4 Balanced Columns) -->
-    <div class="row mb-4 g-3">
+    <!-- Modernized Avionics Status HUD Cards (CSS Grid + Container Queries) -->
+    <div class="hud-grid mb-3 mb-md-4">
         <!-- 1. Airworthiness / Overdue Items -->
-        <div class="col-6 col-lg-3">
+        <div class="hud-card-slot">
             <div class="status-hud-card {{ 'hud-alert' if overdue_count > 0 else 'hud-ok' }}">
                 <div class="hud-header">
                     <span class="hud-title">🛡️ Airworthiness</span>
@@ -1096,7 +1574,7 @@
         </div>
 
         <!-- 2. Condition Inspection -->
-        <div class="col-6 col-lg-3">
+        <div class="hud-card-slot">
             {% set cond_hud_class = 'hud-alert' if cond_status_class == 'status-overdue' else ('hud-warn' if cond_status_class == 'status-warning' else 'hud-ok') %}
             {% set cond_pill_class = 'hud-pill-alert' if cond_status_class == 'status-overdue' else ('hud-pill-warn' if cond_status_class == 'status-warning' else 'hud-pill-ok') %}
             <div class="status-hud-card {{ cond_hud_class }}">
@@ -1117,7 +1595,7 @@
         </div>
 
         <!-- 3. Oil Change Due -->
-        <div class="col-6 col-lg-3">
+        <div class="hud-card-slot">
             {% set oil_hud_class = 'hud-alert' if oil_status_class == 'status-overdue' else ('hud-warn' if oil_status_class == 'status-warning' else 'hud-ok') %}
             {% set oil_pill_class = 'hud-pill-alert' if oil_status_class == 'status-overdue' else ('hud-pill-warn' if oil_status_class == 'status-warning' else 'hud-pill-ok') %}
             <div class="status-hud-card {{ oil_hud_class }}">
@@ -1142,7 +1620,7 @@
         </div>
 
         <!-- 4. Dynon Databases -->
-        <div class="col-6 col-lg-3">
+        <div class="hud-card-slot">
             {% set db_hud_class = 'hud-alert' if aviation_status_class == 'status-overdue' else 'hud-ok' %}
             {% set db_pill_class = 'hud-pill-alert' if aviation_status_class == 'status-overdue' else 'hud-pill-ok' %}
             <div class="status-hud-card {{ db_hud_class }}">
@@ -1168,7 +1646,7 @@
         </div>
     </div>
 
-    <ul class="nav nav-tabs align-items-center" id="myTab" role="tablist">
+    <ul class="nav nav-tabs align-items-center logs-tabs-bar" id="myTab" role="tablist">
         <li class="nav-item" role="presentation">
             <button class="nav-link active" id="flight-tab" data-bs-toggle="tab" data-bs-target="#flight" type="button">Flight Logs</button>
         </li>
@@ -1179,7 +1657,7 @@
             <button class="nav-link" id="fuel-tab" data-bs-toggle="tab" data-bs-target="#fuel" type="button">Fuel Logs</button>
         </li>
 
-        <li class="ms-auto pe-2 d-flex align-items-center gap-2">
+        <li class="ms-auto pe-2 d-flex align-items-center gap-2 logs-toolbar-item">
             {% if unassociated_csv_count and unassociated_csv_count > 0 %}
             <button type="button" id="unassociatedCsvAlert" class="btn btn-sm btn-outline-warning d-inline-flex align-items-center gap-1 py-1 px-2" data-bs-toggle="modal" data-bs-target="#batchAssociateModal" title="{{ unassociated_csv_count }} flight log file{{ 's' if unassociated_csv_count != 1 else '' }} not associated with any flight log entry — click to review &amp; auto-associate">
                 <i class="bi bi-exclamation-triangle-fill"></i>
@@ -1197,8 +1675,8 @@
                     <option value="all">All</option>
                 </select>
             </div>
-            <a id="dynamicExportBtn" href="/export/flights" class="btn btn-sm btn-outline-secondary">
-                ⬇️ Export to CSV
+            <a id="dynamicExportBtn" href="/export/flights" class="btn btn-sm btn-outline-secondary text-nowrap">
+                ⬇️ <span class="d-none d-sm-inline">Export to CSV</span><span class="d-inline d-sm-none">Export CSV</span>
             </a>
         </li>
     </ul>
@@ -1209,7 +1687,7 @@
              FLIGHT LOG TAB
         =============================================== -->
         <div class="tab-pane fade show active" id="flight">
-            <div class="table-responsive">
+            <div class="table-responsive log-table-wrapper" tabindex="0" role="region" aria-label="Flight Logs">
                 <table class="table table-striped table-hover m-0" id="flightTable">
                     <thead class="table-dark">
                         <tr>
@@ -1225,18 +1703,18 @@
                     <tbody>
                         {% for row in flight_logs %}
                         <tr>
-                            <td class="text-nowrap">
+                            <td class="text-nowrap" data-label="Date">
                                 {{ row.display_date }}
                                 {% if row.matching_csv %}
                                 <span class="badge bg-info text-dark ms-1">📊</span>
                                 {% endif %}
                             </td>
-                            <td class="text-nowrap">{{ row.takeoff_airport }} ➔ {{ row.landing_airport }}</td>
-                            <td class="no-wrap-col">{{ row.hobbs_delta }} <span class="text-muted">({{ row.hobbs }})</span></td>
-                            <td class="no-wrap-col">{{ row.tach_delta }} <span class="text-muted">({{ row.tach }})</span></td>
-                            <td>{{ row.landings }}</td>
-                            <td>{{ row.notes }}</td>
-                            <td class="text-center action-btns no-wrap-col">
+                            <td class="text-nowrap" data-label="Route">{{ row.takeoff_airport }} ➔ {{ row.landing_airport }}</td>
+                            <td class="no-wrap-col" data-label="Hobbs">{{ row.hobbs_delta }} <span class="text-muted">({{ row.hobbs }})</span></td>
+                            <td class="no-wrap-col" data-label="Tach">{{ row.tach_delta }} <span class="text-muted">({{ row.tach }})</span></td>
+                            <td data-label="Ldg">{{ row.landings }}</td>
+                            <td class="log-cell-notes" data-label="Notes">{{ row.notes }}</td>
+                            <td class="text-center action-btns no-wrap-col log-cell-actions" data-label="Actions">
                                 {% if row.matching_csv %}
                                 <a href="/analyzer?flight={{ row.matching_csv|urlencode }}" class="btn btn-sm btn-outline-info">📊</a>
                                 {% endif %}
@@ -1350,7 +1828,7 @@
              MAINTENANCE TAB
         =============================================== -->
         <div class="tab-pane fade" id="mx">
-            <div class="table-responsive">
+            <div class="table-responsive log-table-wrapper" tabindex="0" role="region" aria-label="Maintenance Entries">
                 <table class="table table-striped table-hover m-0" id="mxTable">
                     <thead class="table-dark">
                         <tr>
@@ -1366,13 +1844,13 @@
                     <tbody>
                         {% for mx in mx_logs %}
                         <tr>
-                            <td class="text-nowrap">{{ mx.display_date }}</td>
-                            <td>{{ mx.recurrent_item }}</td>
-                            <td><span class="badge bg-secondary">{{ mx.category }}</span></td>
-                            <td>{{ mx.airframe_time }}</td>
-                            <td>{{ mx.tach_time }}</td>
-                            <td>{{ mx.notes }}</td>
-                            <td class="text-center action-btns">
+                            <td class="text-nowrap" data-label="Date">{{ mx.display_date }}</td>
+                            <td data-label="Item">{{ mx.recurrent_item }}</td>
+                            <td data-label="Category"><span class="badge bg-secondary">{{ mx.category }}</span></td>
+                            <td data-label="Hobbs">{{ mx.airframe_time }}</td>
+                            <td data-label="Tach">{{ mx.tach_time }}</td>
+                            <td class="log-cell-notes" data-label="Notes">{{ mx.notes }}</td>
+                            <td class="text-center action-btns log-cell-actions" data-label="Actions">
                                 <button type="button" class="btn btn-sm btn-outline-warning"
                                     data-id="{{ mx.id }}"
                                     data-date="{{ mx.date }}"
@@ -1495,7 +1973,7 @@
                             <div>
                                 <span class="badge {{ 'bg-success' if frec.status == 'OK' else ('bg-warning text-dark' if frec.status == 'Check K-Factor' else 'bg-danger') }}">
                                     {{ frec.status }} (K-Factor ×{{ "%.3f"|format(frec.suggested_k_factor_ratio) }})
-                                </strong>
+                                </span>
                             </div>
                             <button class="btn btn-sm btn-outline-secondary py-0 px-2" type="button" data-bs-toggle="collapse" data-bs-target="#kFactorIntervalsCollapse" aria-expanded="false">
                                 Details ▾
@@ -1542,7 +2020,7 @@
             </div>
             {% endif %}
 
-            <div class="table-responsive">
+            <div class="table-responsive log-table-wrapper" tabindex="0" role="region" aria-label="Fuel Logs">
                 <table class="table table-striped table-hover m-0" id="fuelTable">
                     <thead class="table-dark">
                         <tr>
@@ -1561,14 +2039,14 @@
                         {% for fuel in fuel_logs %}
 
                         <tr>
-                            <td class="text-nowrap">{{ fuel.display_date }}</td>
-                            <td>{{ "%.1f"|format(fuel.hobbs) }}</td>
-                            <td>{{ "%.1f"|format(fuel.delta) if fuel.delta is not none else "-" }}</td>
-                            <td>{{ "%.2f"|format(fuel.gallons) }}</td>
-                            <td>${{ "%.2f"|format(fuel.price_per_gallon) }}</td>
-                            <td>${{ "%.2f"|format(fuel.gallons * fuel.price_per_gallon) }}</td>
-                            <td>{{ "%.2f"|format(fuel.gallons / fuel.delta) if (fuel.delta is not none and fuel.delta > 0) else "0.00" }}</td>
-                            <td>
+                            <td class="text-nowrap" data-label="Date">{{ fuel.display_date }}</td>
+                            <td data-label="Hobbs">{{ "%.1f"|format(fuel.hobbs) }}</td>
+                            <td data-label="Delta">{{ "%.1f"|format(fuel.delta) if fuel.delta is not none else "-" }}</td>
+                            <td data-label="Gal">{{ "%.2f"|format(fuel.gallons) }}</td>
+                            <td data-label="$/Gal">${{ "%.2f"|format(fuel.price_per_gallon) }}</td>
+                            <td data-label="Total Cost">${{ "%.2f"|format(fuel.gallons * fuel.price_per_gallon) }}</td>
+                            <td data-label="GPH">{{ "%.2f"|format(fuel.gallons / fuel.delta) if (fuel.delta is not none and fuel.delta > 0) else "0.00" }}</td>
+                            <td data-label="$/Hr">
                                 {% if fuel.delta is not none and fuel.delta > 0 %}
                                     ${{ "%.2f"|format((fuel.gallons / fuel.delta) * fuel.price_per_gallon) }}
                                 {% else %}
@@ -1576,7 +2054,7 @@
                                 {% endif %}
                             </td>
 
-                            <td class="text-center action-btns">
+                            <td class="text-center action-btns log-cell-actions" data-label="Actions">
                                 <button type="button" class="btn btn-sm btn-outline-success"
                                     data-id="{{ fuel.id }}"
                                     data-date="{{ fuel.date }}"
@@ -2311,7 +2789,7 @@
         <div class="small fw-bold text-uppercase text-muted mb-2 px-1" style="font-size: 0.68rem; letter-spacing: 0.05em;">
             Standalone Pages &amp; Radar
         </div>
-        <div class="row row-cols-2 g-2 mb-3">
+        <div class="row row-cols-2 row-cols-sm-3 g-2 mb-3">
             <div class="col">
                 <a href="/live_map" class="mobile-tool-card live-map-card tool-card-live-traffic" style="border-left: 3px solid #38bdf8;">
                     <span class="tool-icon">📡</span>
@@ -2359,7 +2837,7 @@
         <div class="small fw-bold text-uppercase text-muted mb-2 px-1 border-top pt-2" style="font-size: 0.68rem; letter-spacing: 0.05em;">
             Calculators &amp; Utilities
         </div>
-        <div class="row row-cols-2 g-2">
+        <div class="row row-cols-2 row-cols-sm-3 g-2">
             <div class="col">
                 <button type="button" class="mobile-tool-card tool-card-fuel-est" style="border-left: 3px solid #0dcaf0;" data-bs-toggle="modal" data-bs-target="#fuelEstimatorModal" onclick="closeAllMobileSheets()">
                     <span class="tool-icon">⛽</span>

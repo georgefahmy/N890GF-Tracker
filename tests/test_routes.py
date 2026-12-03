@@ -145,6 +145,14 @@ class TestIndexRoute:
             assert 'id="trackerMainContainer"' in html
             assert 'id="ptrManualRefreshBtn"' in html
             assert "pull_to_refresh.js" in html
+            assert "viewport-fit=cover" in html
+            assert "hud-grid" in html
+            assert "hud-card-slot" in html
+            assert "log-table-wrapper" in html
+            assert 'data-label="Hobbs"' in html
+            assert 'data-label="Route"' in html
+            assert "navbar-logout-btn" in html
+            assert 'aria-label="Logout"' in html
 
     def test_pull_to_refresh_static_asset(self, app, client):
         with app.app_context():
