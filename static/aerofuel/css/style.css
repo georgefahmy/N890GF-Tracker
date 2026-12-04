@@ -3328,6 +3328,78 @@ html, body {
     line-height: 1.1;
   }
 
+  /* 7b. iPhone Duo Side-Rail Dock & Reclaimed Bottom Space */
+  html.duo-side-rail #mobile-action-bar {
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    top: max(185px, 28dvh);
+    bottom: max(16px, env(safe-area-inset-bottom, 0px));
+    width: var(--duo-rail-width, 58px);
+    max-width: none;
+    height: fit-content;
+    max-height: calc(100dvh - max(185px, 28dvh) - max(16px, env(safe-area-inset-bottom, 0px)));
+    margin: auto 0;
+    padding: 8px 4px;
+    gap: 6px;
+    border-radius: 28px;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+
+  html.duo-side-rail #mobile-action-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  html.duo-side-rail-right #mobile-action-bar {
+    left: auto;
+    right: var(--duo-rail-edge-offset, 8px);
+  }
+
+  html.duo-side-rail-left #mobile-action-bar {
+    right: auto;
+    left: var(--duo-rail-edge-offset, 8px);
+  }
+
+  html.duo-side-rail #mobile-action-bar .mobile-bar-btn {
+    width: 100%;
+    min-width: 44px;
+    min-height: 46px;
+    height: auto;
+    flex: 0 0 auto;
+    padding: 5px 2px;
+    border-radius: 18px;
+    gap: 2px;
+  }
+
+  html.duo-side-rail #mobile-action-bar .bar-label {
+    font-size: 0.54rem;
+    line-height: 1.05;
+    white-space: nowrap;
+  }
+
+  html.duo-side-rail #mobile-action-bar .mobile-pill-badge {
+    top: 2px;
+    right: 2px;
+  }
+
+  html.duo-side-rail #best-deal-hud {
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+    width: calc(100vw - var(--duo-rail-inset, 0px) - 20px) !important;
+  }
+
+  html.duo-side-rail-right #best-deal-hud {
+    left: calc((100vw - var(--duo-rail-inset, 0px)) / 2) !important;
+  }
+
+  html.duo-side-rail-left #best-deal-hud {
+    left: calc(50vw + var(--duo-rail-inset, 0px) / 2) !important;
+  }
+
+  html.duo-side-rail #fuel-legend-hud {
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+
   /* 8. Mobile Drawer Backdrop Overlay */
   .mobile-drawer-backdrop,
   #mobile-drawer-backdrop {

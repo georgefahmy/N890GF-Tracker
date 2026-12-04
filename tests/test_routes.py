@@ -1309,6 +1309,41 @@ class TestResponsivePages:
             assert login_res.status_code == 200
             assert "viewport-fit=cover" in login_res.data.decode("utf-8")
 
+    def test_duo_side_rail_assets_and_markup(self, app, auth_client):
+        import shutil
+        import subprocess
+
+        node_bin = shutil.which("node")
+        if node_bin:
+            proc = subprocess.run([node_bin, "-c", "static/duo_layout.js"], capture_output=True, text=True)
+            assert proc.returncode == 0, f"JS syntax error in static/duo_layout.js: {proc.stderr}"
+
+        with app.app_context():
+            js_res = auth_client.get("/static/duo_layout.js")
+            assert js_res.status_code == 200
+            js = js_res.data.decode("utf-8")
+            assert "updateDuoSideRail" in js
+            assert "duo-side-rail-right" in js
+            assert "duo-side-rail-left" in js
+
+            index_res = auth_client.get("/")
+            assert index_res.status_code == 200
+            index_html = index_res.data.decode("utf-8")
+            assert "duo_layout.js" in index_html
+            assert "duo-side-rail-right" in index_html
+            assert "duo-side-rail-left" in index_html
+
+            fuel_res = auth_client.get("/fuel_map")
+            assert fuel_res.status_code == 200
+            fuel_html = fuel_res.data.decode("utf-8")
+            assert "duo_layout.js" in fuel_html
+
+            css_res = auth_client.get("/static/aerofuel/css/style.css")
+            assert css_res.status_code == 200
+            css = css_res.data.decode("utf-8")
+            assert "duo-side-rail-right" in css
+            assert "duo-side-rail-left" in css
+
 
 
 

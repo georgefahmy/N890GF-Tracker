@@ -1266,6 +1266,99 @@
                 letter-spacing: 0.02em;
             }
 
+            /* iPhone Duo Side-Rail Dock (Auto-detected via asymmetric safe-area gutter) */
+            html.duo-side-rail {
+                scroll-padding-bottom: max(16px, env(safe-area-inset-bottom, 0px));
+            }
+
+            html.duo-side-rail body {
+                padding-bottom: max(16px, env(safe-area-inset-bottom, 0px));
+            }
+
+            html.duo-side-rail-right #trackerMainContainer {
+                padding-right: max(0.75rem, env(safe-area-inset-right, 0px), calc(var(--duo-rail-width, 58px) + var(--duo-rail-edge-offset, 8px) + 8px));
+            }
+
+            html.duo-side-rail-left #trackerMainContainer {
+                padding-left: max(0.75rem, env(safe-area-inset-left, 0px), calc(var(--duo-rail-width, 58px) + var(--duo-rail-edge-offset, 8px) + 8px));
+            }
+
+            html.duo-side-rail-right .navbar {
+                padding-right: max(env(safe-area-inset-right, 0px), var(--duo-rail-inset, 0px));
+            }
+
+            html.duo-side-rail-left .navbar {
+                padding-left: max(env(safe-area-inset-left, 0px), var(--duo-rail-inset, 0px));
+            }
+
+            html.duo-side-rail-right .mobile-bottom-sheet {
+                padding-right: max(env(safe-area-inset-right, 0px), var(--duo-rail-inset, 0px));
+            }
+
+            html.duo-side-rail-left .mobile-bottom-sheet {
+                padding-left: max(env(safe-area-inset-left, 0px), var(--duo-rail-inset, 0px));
+            }
+
+            html.duo-side-rail-right #copyToast {
+                margin-right: max(1rem, calc(var(--duo-rail-inset, 0px) + 8px)) !important;
+            }
+
+            html.duo-side-rail #mobile-tracker-bar {
+                flex-direction: column;
+                justify-content: center;
+                align-items: stretch;
+                top: max(185px, 28dvh);
+                bottom: max(16px, env(safe-area-inset-bottom, 0px));
+                width: var(--duo-rail-width, 58px);
+                max-width: none;
+                height: fit-content;
+                max-height: calc(100dvh - max(185px, 28dvh) - max(16px, env(safe-area-inset-bottom, 0px)));
+                margin: auto 0;
+                padding: 8px 4px;
+                gap: 6px;
+                border-radius: 28px;
+                overflow-y: auto;
+                scrollbar-width: none;
+            }
+
+            html.duo-side-rail #mobile-tracker-bar::-webkit-scrollbar {
+                display: none;
+            }
+
+            html.duo-side-rail-right #mobile-tracker-bar {
+                left: auto;
+                right: var(--duo-rail-edge-offset, 8px);
+            }
+
+            html.duo-side-rail-left #mobile-tracker-bar {
+                right: auto;
+                left: var(--duo-rail-edge-offset, 8px);
+            }
+
+            html.duo-side-rail #mobile-tracker-bar .mobile-tracker-btn {
+                width: 100%;
+                min-width: 44px;
+                min-height: 48px;
+                flex: 0 0 auto;
+                padding: 6px 2px;
+                border-radius: 18px;
+                gap: 2px;
+            }
+
+            html.duo-side-rail #mobile-tracker-bar .mobile-tracker-btn.log-action-btn {
+                border-radius: 20px;
+            }
+
+            html.duo-side-rail #mobile-tracker-bar .tracker-bar-icon {
+                font-size: 1.15rem;
+            }
+
+            html.duo-side-rail #mobile-tracker-bar .tracker-bar-label {
+                font-size: 0.58rem;
+                line-height: 1.05;
+                white-space: nowrap;
+            }
+
             /* Mobile Drawers Backdrop */
             .mobile-sheet-backdrop {
                 display: block;
@@ -2960,6 +3053,7 @@
 </script>
 <script src="{{ url_for('static', filename='index.js') }}"></script>
 <script src="{{ url_for('static', filename='pull_to_refresh.js') }}"></script>
+<script src="{{ url_for('static', filename='duo_layout.js') }}"></script>
 <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
 </body>
 </html>
