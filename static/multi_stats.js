@@ -934,24 +934,24 @@ function renderAirspeedCalsModalTable() {
 
         return `
             <tr data-cal-key="${calKey}" class="${isSelected ? 'airspeed-cal-selected-row' : ''}" onclick="onAirspeedCalRowClick(event, '${calKey}')" onmouseenter="highlightAirspeedCalSegment('${c.filename}', ${c.start_time}, ${c.end_time})" style="cursor: pointer;">
-                <td class="text-center" onclick="event.stopPropagation()">
+                <td class="text-center cal-cell-check" onclick="event.stopPropagation()">
                     <input class="form-check-input airspeed-cal-checkbox" type="checkbox" data-cal-key="${calKey}" ${isSelected ? 'checked' : ''} onchange="toggleAirspeedCalSelection('${calKey}')">
                 </td>
-                <td class="text-nowrap"><strong>${c.flight_date}</strong><br><span class="extra-small text-muted">${c.filename}</span></td>
-                <td class="text-nowrap">${formatMMSS(c.start_time)}-${formatMMSS(c.end_time)}</td>
-                <td class="text-nowrap">${res.average_indicated_airspeed_kts || '--'}</td>
-                <td class="text-nowrap">${res.average_calibrated_airspeed_kts || '--'}</td>
-                <td class="text-nowrap"><span class="text-muted">${res.uncorrected_average_true_airspeed_kts || '--'}</span></td>
-                <td class="text-nowrap"><span class="text-body-emphasis fw-bold">${res.corrected_average_true_airspeed_kts || '--'} kt</span></td>
-                <td class="text-nowrap"><span class="${errColor}">${errStr}</span></td>
-                <td class="text-nowrap">${res.calibrated_heading_correction_deg !== undefined ? (res.calibrated_heading_correction_deg >= 0 ? '+' : '') + res.calibrated_heading_correction_deg + '°' : '--'}</td>
-                <td class="text-nowrap">${windStr}</td>
-                <td class="text-nowrap">${da}</td>
-                <td><span class="extra-small text-muted text-nowrap">${mapStr} | ${rpmStr} | ${ffStr} | ${powerStr}</span></td>
-                <td class="text-nowrap" onclick="event.stopPropagation()">
+                <td class="text-nowrap cal-cell-date"><strong>${c.flight_date}</strong><br><span class="extra-small text-muted">${c.filename}</span></td>
+                <td class="text-nowrap cal-cell-seg cal-kpi-cell" data-label="Seg">${formatMMSS(c.start_time)}-${formatMMSS(c.end_time)}</td>
+                <td class="text-nowrap cal-cell-ias cal-kpi-cell" data-label="IAS">${res.average_indicated_airspeed_kts || '--'}</td>
+                <td class="text-nowrap cal-cell-cas cal-kpi-cell" data-label="CAS">${res.average_calibrated_airspeed_kts || '--'}</td>
+                <td class="text-nowrap cal-cell-uncorr cal-kpi-cell" data-label="Uncorr"><span class="text-muted">${res.uncorrected_average_true_airspeed_kts || '--'}</span></td>
+                <td class="text-nowrap cal-cell-tas cal-kpi-cell" data-label="Corr TAS"><span class="text-body-emphasis fw-bold">${res.corrected_average_true_airspeed_kts || '--'} kt</span></td>
+                <td class="text-nowrap cal-cell-err cal-kpi-cell" data-label="Err"><span class="${errColor}">${errStr}</span></td>
+                <td class="text-nowrap cal-cell-hdg cal-kpi-cell" data-label="HDG">${res.calibrated_heading_correction_deg !== undefined ? (res.calibrated_heading_correction_deg >= 0 ? '+' : '') + res.calibrated_heading_correction_deg + '°' : '--'}</td>
+                <td class="text-nowrap cal-cell-wind cal-kpi-cell" data-label="Wind">${windStr}</td>
+                <td class="text-nowrap cal-cell-da cal-kpi-cell" data-label="DA">${da}</td>
+                <td class="cal-cell-eng cal-kpi-cell" data-label="Eng"><span class="extra-small text-muted text-nowrap">${mapStr} | ${rpmStr} | ${ffStr} | ${powerStr}</span></td>
+                <td class="text-nowrap cal-cell-actions" onclick="event.stopPropagation()">
                     <div class="btn-group btn-group-sm">
                         <button class="btn btn-outline-info py-0 px-1" onclick="viewCalOnMap('${c.filename}', ${c.start_time}, ${c.end_time})" title="View Maneuver Track on Map">
-                            <i class="bi bi-geo-alt-fill"></i> Map
+                            <i class="bi bi-geo-alt-fill"></i> <span class="d-none d-sm-inline">Map</span>
                         </button>
                         <button class="btn btn-outline-primary py-0 px-1" onclick="openFlightInAnalyzer('${c.filename}')" title="Analyze Flight">
                             <i class="bi bi-play-circle"></i>
@@ -2308,7 +2308,10 @@ function renderAirspeedCalMapPlot(startTime, endTime, forceRecenter = false) {
         plot_bgcolor: 'transparent'
     };
 
-    Plotly.react(div, [fullPathTrace, segmentTrace, cursorTrace], layout, { responsive: true });
+    Plotly.react(div, [fullPathTrace, segmentTrace, cursorTrace], layout, {
+        responsive: true,
+        displayModeBar: window.innerWidth >= 640
+    });
 
     if (!isMapInitialized) {
         div.on('plotly_hover', (eventData) => {
@@ -2638,24 +2641,24 @@ function renderEngineHealthTab(tabKey) {
 
         container.innerHTML = `
             <div class="col-md-4">
-                <div class="card p-3 border-danger shadow-sm h-100">
-                    <h6 class="text-danger fw-bold"><i class="bi bi-thermometer-high"></i> Ambient Thermal Sensitivity</h6>
-                    <div class="fs-4 fw-bold my-2 text-danger text-break">${slopeStr}</div>
-                    <div class="small text-muted">Linear regression rate of cylinder head temperature rise per degree of ambient temperature increase.</div>
+                <div class="card p-2 p-md-3 border-danger shadow-sm h-100">
+                    <h6 class="text-danger fw-bold small mb-1"><i class="bi bi-thermometer-high"></i> Ambient Thermal Sensitivity</h6>
+                    <div class="fs-5 fs-md-4 fw-bold my-1 my-md-2 text-danger text-break">${slopeStr}</div>
+                    <div class="extra-small text-muted"><span class="d-none d-md-inline">Linear regression rate of cylinder head temperature rise per degree of ambient temperature increase.</span><span class="d-md-none">CHT rise rate vs ambient OAT.</span></div>
                 </div>
             </div>
             <div class="col-md-4">
-                <div class="card p-3 border-warning shadow-sm h-100">
-                    <h6 class="text-warning text-dark fw-bold"><i class="bi bi-fire"></i> Hottest Running Cylinder</h6>
-                    <div class="fs-4 fw-bold my-2 text-warning text-dark text-break">${summary.hottest_cylinder || 'N/A'}</div>
-                    <div class="small text-muted">Identified as peak operating CHT across ${summary.total_flights || 0} fleet flights.</div>
+                <div class="card p-2 p-md-3 border-warning shadow-sm h-100">
+                    <h6 class="text-warning text-dark fw-bold small mb-1"><i class="bi bi-fire"></i> Hottest Running Cylinder</h6>
+                    <div class="fs-5 fs-md-4 fw-bold my-1 my-md-2 text-warning text-dark text-break">${summary.hottest_cylinder || 'N/A'}</div>
+                    <div class="extra-small text-muted"><span class="d-none d-md-inline">Identified as peak operating CHT across ${summary.total_flights || 0} fleet flights.</span><span class="d-md-none">Peak CHT across ${summary.total_flights || 0} flights.</span></div>
                 </div>
             </div>
             <div class="col-md-4">
-                <div class="card p-3 border-info shadow-sm h-100">
-                    <h6 class="text-info fw-bold"><i class="bi bi-arrows-expand"></i> Average Cylinder Spread</h6>
-                    <div class="fs-4 fw-bold my-2 text-info text-break">${avgSpread}°F</div>
-                    <div class="small text-muted">Mean temperature delta across all 4 cylinders during cruise flight.</div>
+                <div class="card p-2 p-md-3 border-info shadow-sm h-100">
+                    <h6 class="text-info fw-bold small mb-1"><i class="bi bi-arrows-expand"></i> Average Cylinder Spread</h6>
+                    <div class="fs-5 fs-md-4 fw-bold my-1 my-md-2 text-info text-break">${avgSpread}°F</div>
+                    <div class="extra-small text-muted"><span class="d-none d-md-inline">Mean temperature delta across all 4 cylinders during cruise flight.</span><span class="d-md-none">Mean cruise CHT spread (4 cyl).</span></div>
                 </div>
             </div>
         `;

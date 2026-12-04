@@ -439,6 +439,17 @@ html, body {
   color: #f87171;
 }
 
+.btn-hud-origin {
+  border-color: rgba(56, 189, 248, 0.45);
+  color: #38bdf8;
+}
+
+.btn-hud-origin.is-origin-active {
+  background: rgba(16, 185, 129, 0.2);
+  border-color: rgba(16, 185, 129, 0.55);
+  color: #34d399;
+}
+
 
 /* --------------------------------------------------------------------------
    Map Container
@@ -1112,7 +1123,8 @@ html, body {
   pointer-events: auto;
 }
 
-/* Expand downward when marker container or badge is hovered */
+/* Expand downward when marker container is selected or hovered */
+.airport-marker-container.is-selected .badge-origin-extension,
 .airport-marker-container:hover .badge-origin-extension,
 .fuel-price-badge:hover .badge-origin-extension,
 .badge-origin-extension:hover {
@@ -1121,12 +1133,14 @@ html, body {
   transform: translateX(-50%) translateY(0) scale(1);
 }
 
-.badge-origin-extension:hover {
-  background: #0284c7;
-  color: #ffffff;
-  border-color: #38bdf8;
-  box-shadow: 0 6px 20px rgba(2, 132, 199, 0.7), 0 0 12px rgba(56, 189, 248, 0.5);
-  transform: translateX(-50%) translateY(1px) scale(1.05);
+@media (hover: hover) and (pointer: fine) {
+  .badge-origin-extension:hover {
+    background: #0284c7;
+    color: #ffffff;
+    border-color: #38bdf8;
+    box-shadow: 0 6px 20px rgba(2, 132, 199, 0.7), 0 0 12px rgba(56, 189, 248, 0.5);
+    transform: translateX(-50%) translateY(1px) scale(1.05);
+  }
 }
 
 .badge-origin-extension.is-origin-active {
@@ -1134,11 +1148,20 @@ html, body {
   border-color: rgba(16, 185, 129, 0.55);
 }
 
-.badge-origin-extension.is-origin-active:hover {
-  background: #059669;
-  color: #ffffff;
-  border-color: #34d399;
-  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.7);
+@media (hover: hover) and (pointer: fine) {
+  .badge-origin-extension.is-origin-active:hover {
+    background: #059669;
+    color: #ffffff;
+    border-color: #34d399;
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.7);
+  }
+}
+
+@media (pointer: coarse) {
+  .badge-origin-extension {
+    padding: 4px 9px;
+    font-size: 0.68rem;
+  }
 }
 
 .origin-ext-icon {
@@ -3158,12 +3181,12 @@ html, body {
   }
 
   #best-deal-hud .best-deal-actions {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, auto));
     gap: 3px;
     flex-shrink: 0;
     align-items: stretch;
-    justify-content: center;
+    justify-content: end;
   }
 
   #best-deal-hud .btn-hud {
@@ -3174,12 +3197,13 @@ html, body {
     gap: 2px !important;
     border-radius: 6px !important;
     white-space: nowrap;
+    justify-content: center;
   }
 
   #best-deal-hud .btn-hud-close {
-    padding: 1px 4px !important;
-    height: 16px !important;
-    font-size: 0.60rem !important;
+    padding: 3px 6px !important;
+    height: 22px !important;
+    font-size: 0.64rem !important;
   }
 
   /* Mobile Leaflet Rich Popup Bounds & Centering */

@@ -1014,6 +1014,7 @@
     const cleanIcao = (apt.icao || '').toUpperCase().trim();
     const cleanFaa = (apt.faa || cleanIcao).toUpperCase().trim();
     const canonical = STATE.airportsMap.get(cleanIcao) || (cleanFaa ? STATE.airportsMap.get(cleanFaa) : null) || apt;
+    setSelectedMarkerHighlight(canonical.icao);
 
     // 1. Check for FBO quote date
     let quoteDate = (fuelInfo && fuelInfo.quote_date) || null;
@@ -3607,6 +3608,49 @@
     }
   }
 
+  let lastOriginTouchAt = 0;
+
+  function isAirportCurrentOrigin(apt) {
+    if (!STATE.originAirport || !apt) return false;
+    const cleanIcao = (apt.icao || '').toUpperCase().trim();
+    const cleanFaa = (apt.faa || '').toUpperCase().trim();
+    const originIcao = (STATE.originAirport.icao || '').toUpperCase().trim();
+    const originFaa = (STATE.originAirport.faa || '').toUpperCase().trim();
+    return Boolean(
+      (originIcao && cleanIcao && cleanIcao === originIcao) ||
+      (originFaa && cleanFaa && cleanFaa === originFaa)
+    );
+  }
+
+  function setSelectedMarkerHighlight(icao) {
+    const clean = icao ? String(icao).toUpperCase().trim() : null;
+    document.querySelectorAll('.airport-marker-container.is-selected').forEach((node) => {
+      if (!clean || node.id !== `marker-${clean}`) {
+        node.classList.remove('is-selected');
+      }
+    });
+    if (clean) {
+      const targetEl = document.getElementById(`marker-${clean}`);
+      if (targetEl) targetEl.classList.add('is-selected');
+    }
+  }
+
+  function toggleOriginForAirport(apt) {
+    if (!apt) return;
+    if (isAirportCurrentOrigin(apt)) {
+      clearOriginAirport();
+    } else {
+      setOriginAirport(apt);
+    }
+    if (STATE.selectedAirport) {
+      const selIcao = (STATE.selectedAirport.icao || '').toUpperCase().trim();
+      const tgtIcao = (apt.icao || '').toUpperCase().trim();
+      if (selIcao && selIcao === tgtIcao) {
+        showSelectedAirportHUD(apt);
+      }
+    }
+  }
+
   function bindOriginExtensionBtn(el, apt) {
     if (!el) return;
     const extBtn = el.querySelector('.badge-origin-extension');
@@ -3615,21 +3659,41 @@
       if (typeof L !== 'undefined' && L.DomEvent) {
         L.DomEvent.disableClickPropagation(extBtn);
       }
-      extBtn.addEventListener('click', function (e) {
+      let touchStartPos = null;
+      const stopAll = (e) => {
+        if (!e) return;
         if (e.stopPropagation) e.stopPropagation();
         if (e.preventDefault) e.preventDefault();
         if (typeof L !== 'undefined' && L.DomEvent) {
           if (L.DomEvent.stopPropagation) L.DomEvent.stopPropagation(e);
           if (L.DomEvent.preventDefault) L.DomEvent.preventDefault(e);
         }
-        const cleanIcao = (apt.icao || '').toUpperCase().trim();
-        const originIcao = STATE.originAirport ? (STATE.originAirport.icao || '').toUpperCase().trim() : null;
-        if (originIcao && cleanIcao === originIcao) {
-          clearOriginAirport();
-          showToast(`🛫 Cleared starting airport (${apt.faa || apt.icao})`);
-        } else {
-          setOriginAirport(apt);
+      };
+      extBtn.addEventListener('touchstart', function (e) {
+        if (e && e.stopPropagation) e.stopPropagation();
+        if (typeof L !== 'undefined' && L.DomEvent && L.DomEvent.stopPropagation) {
+          L.DomEvent.stopPropagation(e);
         }
+        const t = e && e.touches && e.touches[0];
+        touchStartPos = t ? { x: t.clientX, y: t.clientY } : null;
+      }, { passive: true });
+      extBtn.addEventListener('touchend', function (e) {
+        const t = e && e.changedTouches && e.changedTouches[0];
+        if (touchStartPos && t) {
+          const dx = Math.abs(t.clientX - touchStartPos.x);
+          const dy = Math.abs(t.clientY - touchStartPos.y);
+          touchStartPos = null;
+          if (dx > 14 || dy > 14) return;
+        }
+        touchStartPos = null;
+        stopAll(e);
+        lastOriginTouchAt = Date.now();
+        toggleOriginForAirport(apt);
+      }, { passive: false });
+      extBtn.addEventListener('click', function (e) {
+        stopAll(e);
+        if (Date.now() - lastOriginTouchAt < 450) return;
+        toggleOriginForAirport(apt);
       });
     }
   }
@@ -3642,6 +3706,9 @@
     if (badge && !badge._lastRenderedHtml) {
       badge._lastRenderedHtml = badge.innerHTML;
     }
+    const selIcao = STATE.selectedAirport ? (STATE.selectedAirport.icao || '').toUpperCase().trim() : null;
+    const curIcao = (apt.icao || '').toUpperCase().trim();
+    el.classList.toggle('is-selected', Boolean(selIcao && selIcao === curIcao));
     bindOriginExtensionBtn(el, apt);
     if (el._aerofuelListenerAttached) return;
     el._aerofuelListenerAttached = true;
@@ -3666,13 +3733,8 @@
           if (L.DomEvent.stopPropagation) L.DomEvent.stopPropagation(e);
           if (L.DomEvent.preventDefault) L.DomEvent.preventDefault(e);
         }
-        const cleanIcao = (apt.icao || '').toUpperCase().trim();
-        const originIcao = STATE.originAirport ? (STATE.originAirport.icao || '').toUpperCase().trim() : null;
-        if (originIcao && cleanIcao === originIcao) {
-          clearOriginAirport();
-          showToast(`🛫 Cleared starting airport (${apt.faa || apt.icao})`);
-        } else {
-          setOriginAirport(apt);
+        if (Date.now() - lastOriginTouchAt >= 450) {
+          toggleOriginForAirport(apt);
         }
         return;
       }
@@ -4491,6 +4553,9 @@
         <button class="btn-hud" id="btn-details-lowest" title="Open airport specs & fuel modal">
           <span>📋 Specs</span>
         </button>
+        <button class="btn-hud btn-hud-origin ${isAirportCurrentOrigin(lowest) ? 'is-origin-active' : ''}" id="btn-origin-lowest" title="${isAirportCurrentOrigin(lowest) ? 'Clear Starting Airport Origin' : 'Set as Starting Airport Origin'}">
+          <span>${isAirportCurrentOrigin(lowest) ? '✓ Origin ✕' : '🛫 Origin'}</span>
+        </button>
         <button class="btn-hud btn-hud-close" id="btn-close-best-deal" title="Dismiss" aria-label="Dismiss">
           <span>✕</span>
         </button>
@@ -4509,6 +4574,15 @@
     document.getElementById('btn-details-lowest').addEventListener('click', () => {
       openAirportModal(lowest);
     });
+
+    const originLowestBtn = document.getElementById('btn-origin-lowest');
+    if (originLowestBtn) {
+      originLowestBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleOriginForAirport(lowest);
+        updateBestDealHUD(lowest, STATE.airportsInRadius || []);
+      });
+    }
 
     const closeBtn = document.getElementById('btn-close-best-deal');
     if (closeBtn) {
@@ -4536,6 +4610,7 @@
     const cleanIcao = (apt.icao || '').toUpperCase().trim();
     const cleanFaa = (apt.faa || cleanIcao).toUpperCase().trim();
     const canonical = STATE.airportsMap.get(cleanIcao) || (cleanFaa ? STATE.airportsMap.get(cleanFaa) : null) || apt;
+    setSelectedMarkerHighlight(canonical.icao);
 
     const isFetched = hasFetchedPrice(canonical);
     const fuelInfo = isFetched ? getEffectiveFuelInfo(canonical) : null;
@@ -4658,6 +4733,9 @@
         <button class="btn-hud" id="btn-details-selected" title="Open airport specs & fuel modal">
           <span>📋 Specs</span>
         </button>
+        <button class="btn-hud btn-hud-origin ${isAirportCurrentOrigin(canonical) ? 'is-origin-active' : ''}" id="btn-origin-selected" title="${isAirportCurrentOrigin(canonical) ? 'Clear Starting Airport Origin' : 'Set as Starting Airport Origin'}">
+          <span>${isAirportCurrentOrigin(canonical) ? '✓ Origin ✕' : '🛫 Origin'}</span>
+        </button>
         <button class="btn-hud btn-hud-close" id="btn-close-selected" title="Dismiss" aria-label="Dismiss">
           <span>✕</span>
         </button>
@@ -4679,6 +4757,15 @@
       openAirportModal(canonical);
     });
 
+    const originSelectedBtn = document.getElementById('btn-origin-selected');
+    if (originSelectedBtn) {
+      originSelectedBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleOriginForAirport(canonical);
+        showSelectedAirportHUD(canonical);
+      });
+    }
+
     const closeBtn = document.getElementById('btn-close-selected');
     if (closeBtn) {
       closeBtn.addEventListener('click', (e) => {
@@ -4686,6 +4773,7 @@
         cancelRadarOffHoverFade();
         isSelectedAirportPinned = false;
         STATE.selectedAirport = null;
+        setSelectedMarkerHighlight(null);
         hud.style.display = 'none';
         hud.classList.remove('fade-out');
         document.body.classList.remove('has-active-airport-hud');

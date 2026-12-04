@@ -515,6 +515,23 @@ class TestAeroFuelIntegration:
             assert "function cleanFboNotes(notes)" in js
             assert "isValidQuoteDate(quoteDate)" in js
 
+    def test_map_origin_touch_and_hud_toggle(self, app, client):
+        """Verify origin selection/clearing supports direct touch taps and bottom HUD toggles."""
+        with app.app_context():
+            res_js = client.get("/static/aerofuel/js/app.js")
+            assert res_js.status_code == 200
+            js = res_js.data.decode("utf-8")
+            assert "function toggleOriginForAirport(apt)" in js
+            assert "btn-origin-selected" in js
+            assert "btn-origin-lowest" in js
+            assert "touchend" in js
+
+            res_css = client.get("/static/aerofuel/css/style.css")
+            assert res_css.status_code == 200
+            css = res_css.data.decode("utf-8")
+            assert ".airport-marker-container.is-selected .badge-origin-extension" in css
+            assert ".btn-hud-origin" in css
+
 
 
 

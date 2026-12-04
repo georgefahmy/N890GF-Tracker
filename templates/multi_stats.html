@@ -162,6 +162,156 @@
                 gap: 0.35rem !important;
             }
         }
+        @media (max-width: 767.98px) {
+            .cal-header-actions {
+                display: grid !important;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 0.35rem !important;
+                width: 100%;
+            }
+            .cal-header-actions .btn {
+                padding: 0.25rem 0.35rem;
+                font-size: 0.72rem;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            #searchAirspeedCalsInput {
+                width: 100% !important;
+                max-width: none !important;
+            }
+            #engineHealthTabs {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 4px;
+                padding: 4px !important;
+            }
+            #engineHealthTabs .nav-item {
+                flex: 1 1 auto;
+            }
+            #engineHealthTabs .nav-link {
+                padding: 0.26rem 0.5rem !important;
+                font-size: 0.72rem !important;
+                white-space: nowrap;
+            }
+            #allAirspeedCalsModal .table-responsive {
+                overflow-x: visible;
+            }
+            #allAirspeedCalsTable,
+            #allAirspeedCalsTable tbody {
+                display: block;
+                width: 100%;
+            }
+            #allAirspeedCalsTable thead {
+                display: none;
+            }
+            #allAirspeedCalsTable tbody {
+                display: flex;
+                flex-direction: column;
+                gap: 0.45rem;
+            }
+            #allAirspeedCalsTable tbody tr {
+                display: grid;
+                grid-template-columns: repeat(12, minmax(0, 1fr));
+                gap: 0.28rem 0.3rem;
+                align-items: center;
+                border: 1px solid #dee2e6;
+                border-radius: 10px;
+                padding: 0.5rem 0.55rem;
+                background: #ffffff;
+                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            }
+            [data-bs-theme="dark"] #allAirspeedCalsTable tbody tr,
+            body.dark-mode #allAirspeedCalsTable tbody tr {
+                background: #1e242b !important;
+                border-color: #363940 !important;
+            }
+            #allAirspeedCalsTable tbody tr.airspeed-cal-selected-row {
+                background-color: rgba(13, 110, 253, 0.12) !important;
+                border-color: #0d6efd !important;
+                box-shadow: inset 3px 0 0 #0d6efd;
+            }
+            #allAirspeedCalsTable tbody td {
+                border: 0 !important;
+                padding: 0 !important;
+                background: transparent !important;
+                box-shadow: none !important;
+                --bs-table-bg-type: transparent;
+                min-width: 0;
+            }
+            #allAirspeedCalsTable .cal-cell-check {
+                grid-column: 1 / 2;
+                grid-row: 1;
+                justify-self: start;
+            }
+            #allAirspeedCalsTable .cal-cell-date {
+                grid-column: 2 / 8;
+                grid-row: 1;
+                font-size: 0.78rem;
+                line-height: 1.15;
+                white-space: normal !important;
+            }
+            #allAirspeedCalsTable .cal-cell-date .extra-small {
+                display: block;
+                font-size: 0.64rem;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            #allAirspeedCalsTable .cal-cell-actions {
+                grid-column: 8 / 13;
+                grid-row: 1;
+                justify-self: end;
+            }
+            #allAirspeedCalsTable .cal-cell-actions .btn {
+                padding: 0.16rem 0.36rem;
+                font-size: 0.68rem;
+                line-height: 1.2;
+            }
+            #allAirspeedCalsTable .cal-cell-ias { grid-column: 1 / 4; grid-row: 2; }
+            #allAirspeedCalsTable .cal-cell-cas { grid-column: 4 / 7; grid-row: 2; }
+            #allAirspeedCalsTable .cal-cell-tas { grid-column: 7 / 10; grid-row: 2; }
+            #allAirspeedCalsTable .cal-cell-err { grid-column: 10 / 13; grid-row: 2; }
+            #allAirspeedCalsTable .cal-cell-seg { grid-column: 1 / 4; grid-row: 3; }
+            #allAirspeedCalsTable .cal-cell-uncorr { grid-column: 4 / 7; grid-row: 3; }
+            #allAirspeedCalsTable .cal-cell-hdg { grid-column: 7 / 10; grid-row: 3; }
+            #allAirspeedCalsTable .cal-cell-wind { grid-column: 10 / 13; grid-row: 3; }
+            #allAirspeedCalsTable .cal-cell-da { grid-column: 1 / 5; grid-row: 4; }
+            #allAirspeedCalsTable .cal-cell-eng {
+                grid-column: 5 / 13;
+                grid-row: 4;
+                white-space: normal !important;
+            }
+            #allAirspeedCalsTable .cal-cell-eng .extra-small {
+                white-space: normal !important;
+                font-size: 0.66rem;
+            }
+            #allAirspeedCalsTable .cal-kpi-cell {
+                background: rgba(148, 163, 184, 0.11) !important;
+                border-radius: 6px;
+                padding: 0.18rem 0.32rem !important;
+                font-size: 0.72rem;
+                line-height: 1.2;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            #allAirspeedCalsTable .cal-kpi-cell::before {
+                content: attr(data-label);
+                display: block;
+                font-size: 0.54rem;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.03em;
+                color: #64748b;
+                line-height: 1.05;
+                margin-bottom: 1px;
+            }
+            [data-bs-theme="dark"] #allAirspeedCalsTable .cal-kpi-cell::before,
+            body.dark-mode #allAirspeedCalsTable .cal-kpi-cell::before {
+                color: #94a3b8 !important;
+            }
+        }
         .modal-backdrop {
             z-index: 1080 !important;
         }
@@ -388,36 +538,36 @@
         <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content shadow-lg">
                 <div class="modal-header bg-primary text-white d-flex flex-column align-items-stretch gap-2">
-                    <div class="d-flex justify-content-between align-items-start gap-2 w-100">
+                    <div class="d-flex justify-content-between align-items-center flex-nowrap gap-2 w-100">
                         <h5 class="modal-title fw-bold mb-0" id="allAirspeedCalsModalLabel">
-                            ✈️ Airspeed Calibration Comparative Analysis
+                            ✈️ <span class="d-none d-md-inline">Airspeed Calibration Comparative Analysis</span><span class="d-md-none">Airspeed Calibrations</span>
                         </h5>
                         <button type="button" class="btn-close btn-close-white flex-shrink-0" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
-                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <div class="d-flex align-items-center gap-2 flex-wrap cal-header-actions">
                         <button class="btn btn-outline-light btn-sm fw-bold shadow-sm" onclick="toggleAirspeedCalMap()">
-                            <i class="bi bi-geo-alt-fill"></i> 🗺️ Interactive Track Map
+                            <i class="bi bi-geo-alt-fill d-none d-md-inline"></i> 🗺️ <span class="d-none d-md-inline">Interactive Track Map</span><span class="d-md-none">Map</span>
                         </button>
                         <button class="btn btn-outline-light btn-sm fw-bold shadow-sm" onclick="toggleAirspeedPowerPlot()">
-                            <i class="bi bi-graph-up"></i> 📈 Plot TAS vs % Power
+                            <i class="bi bi-graph-up d-none d-md-inline"></i> 📈 <span class="d-none d-md-inline">Plot TAS vs % Power</span><span class="d-md-none">TAS/Pwr</span>
                         </button>
                         <button class="btn btn-outline-light btn-sm fw-bold shadow-sm" onclick="toggleAirspeedPowerRatioPlot()">
-                            <i class="bi bi-calendar-event"></i> 📊 Plot TAS / Power vs Date
+                            <i class="bi bi-calendar-event d-none d-md-inline"></i> 📊 <span class="d-none d-md-inline">Plot TAS / Power vs Date</span><span class="d-md-none">Trends</span>
                         </button>
                     </div>
                 </div>
-                <div class="modal-body p-3">
+                <div class="modal-body p-2 p-md-3">
                     <!-- COLLAPSIBLE INTERACTIVE FLIGHT TRACK MAP CARD WITH CURSOR FOLLOW -->
                     <div id="airspeedCalMapCard" class="card shadow-sm mb-3 d-none sticky-top" style="position: sticky; top: -1px; z-index: 1020;">
-                        <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center py-2">
-                            <div class="d-flex align-items-center gap-2">
-                                <span class="fw-bold small" id="airspeedCalMapTitle">
-                                    🗺️ Calibration Maneuver Track & Position Cursor
+                        <div class="card-header bg-dark text-white d-flex flex-column gap-1 py-2 px-2 px-md-3">
+                            <div class="d-flex justify-content-between align-items-center flex-nowrap gap-2 w-100">
+                                <span class="fw-bold small text-truncate flex-grow-1 min-w-0" id="airspeedCalMapTitle">
+                                    🗺️ Calibration Maneuver Track &amp; Position Cursor
                                 </span>
-                                <span class="badge bg-info text-dark extra-small" id="airspeedCalMapSegmentBadge">Select segment below</span>
+                                <button class="btn btn-sm btn-outline-light py-0 px-2 flex-shrink-0" onclick="toggleAirspeedCalMap()" aria-label="Close Map">✖<span class="d-none d-sm-inline"> Close Map</span></button>
                             </div>
-                            <div class="d-flex align-items-center gap-3">
-                                <button class="btn btn-sm btn-outline-light py-0 px-2" onclick="toggleAirspeedCalMap()">✖ Close Map</button>
+                            <div class="d-flex align-items-center">
+                                <span class="badge bg-info text-dark extra-small text-truncate" id="airspeedCalMapSegmentBadge">Select segment below</span>
                             </div>
                         </div>
                         <div class="card-body p-2">
@@ -442,7 +592,7 @@
                                     <input class="form-check-input" type="checkbox" id="normTasToggle" onchange="renderAirspeedPowerPlot()">
                                     <label class="form-check-label text-white small" for="normTasToggle">Normalize TAS to Sea Level (ISA)</label>
                                 </div>
-                                <button class="btn btn-sm btn-outline-light py-0 px-2" onclick="toggleAirspeedPowerPlot()">✖ Close Plot</button>
+                                <button class="btn btn-sm btn-outline-light py-0 px-2" onclick="toggleAirspeedPowerPlot()" aria-label="Close Plot">✖<span class="d-none d-sm-inline"> Close Plot</span></button>
                             </div>
                         </div>
                         <div class="card-body p-2">
@@ -478,7 +628,7 @@
                                         <option value="power">Engine % Power (%)</option>
                                     </select>
                                 </div>
-                                <button class="btn btn-sm btn-outline-light py-0 px-2" onclick="toggleAirspeedPowerRatioPlot()">✖ Close Plot</button>
+                                <button class="btn btn-sm btn-outline-light py-0 px-2" onclick="toggleAirspeedPowerRatioPlot()" aria-label="Close Plot">✖<span class="d-none d-sm-inline"> Close Plot</span></button>
                             </div>
                         </div>
                         <div class="card-body p-2">
@@ -487,10 +637,13 @@
                         </div>
                     </div>
 
-                    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
-                        <div class="d-flex align-items-center gap-3">
-                            <span class="text-muted small">
+                    <div class="d-flex justify-content-between align-items-center mb-2 mb-md-3 flex-wrap gap-2">
+                        <div class="d-flex align-items-center gap-2 flex-wrap">
+                            <span class="text-muted small d-none d-md-inline">
                                 Comparing all saved flight maneuver calibrations across your fleet. Select rows to highlight them on the plot.
+                            </span>
+                            <span class="text-muted extra-small d-md-none">
+                                Tap rows to highlight on plots.
                             </span>
                             <div class="d-none align-items-center gap-2" id="airspeedCalSelectionBar">
                                 <span class="badge bg-primary px-2 py-1" id="airspeedCalSelectedCount">0 selected</span>
@@ -499,7 +652,7 @@
                                 </button>
                             </div>
                         </div>
-                        <div class="d-flex align-items-center gap-2">
+                        <div class="d-flex align-items-center gap-2 w-100 w-md-auto" style="max-width: 260px;">
                             <input type="text" id="searchAirspeedCalsInput" class="form-control form-control-sm" placeholder="🔍 Search date, filename..." style="width: 250px;">
                         </div>
                     </div>
@@ -542,40 +695,38 @@
     <div class="modal fade" id="engineHealthModal" tabindex="-1" aria-labelledby="engineHealthModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-xl modal-dialog-centered">
             <div class="modal-content shadow-lg border-0">
-                <div class="modal-header bg-dark text-white d-flex justify-content-between align-items-center">
-                    <div class="d-flex align-items-center gap-2">
-                        <h5 class="modal-title fw-bold mb-0" id="engineHealthModalLabel">
-                            🔥 Fleet Engine Health, Cooling Efficiency & Environmental Trends
-                        </h5>
-                    </div>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                <div class="modal-header bg-dark text-white d-flex justify-content-between align-items-center flex-nowrap gap-2">
+                    <h5 class="modal-title fw-bold mb-0" id="engineHealthModalLabel">
+                        🔥 <span class="d-none d-sm-inline">Fleet Engine Health, Cooling Efficiency &amp; Environmental Trends</span><span class="d-sm-none">Engine Health</span>
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white flex-shrink-0" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-                <div class="modal-body p-3">
+                <div class="modal-body p-2 p-md-3">
                     <!-- Navigation Pills for Diagnostic Views -->
-                    <ul class="nav nav-pills nav-fill mb-3 bg-light p-2 rounded border" id="engineHealthTabs" role="tablist">
+                    <ul class="nav nav-pills nav-fill mb-2 mb-md-3 bg-light p-2 rounded border" id="engineHealthTabs" role="tablist">
                         <li class="nav-item" role="presentation">
                             <button class="nav-link active fw-bold small py-1" id="tab-thermal" data-bs-toggle="pill" data-bs-target="#content-thermal" type="button" onclick="renderEngineHealthTab('thermal')">
-                                🌡️ Thermal & OAT (CHT/Oil vs OAT)
+                                🌡️ <span class="d-none d-md-inline">Thermal &amp; OAT (CHT/Oil vs OAT)</span><span class="d-md-none">Thermal</span>
                             </button>
                         </li>
                         <li class="nav-item" role="presentation">
                             <button class="nav-link fw-bold small py-1" id="tab-altitude" data-bs-toggle="pill" data-bs-target="#content-altitude" type="button" onclick="renderEngineHealthTab('altitude')">
-                                🏔️ Altitude & TAS (Density Alt / Speed)
+                                🏔️ <span class="d-none d-md-inline">Altitude &amp; TAS (Density Alt / Speed)</span><span class="d-md-none">Altitude</span>
                             </button>
                         </li>
                         <li class="nav-item" role="presentation">
                             <button class="nav-link fw-bold small py-1" id="tab-cylinders" data-bs-toggle="pill" data-bs-target="#content-cylinders" type="button" onclick="renderEngineHealthTab('cylinders')">
-                                🔥 Cylinder Balance (CHT 1-4 Dispersion)
+                                🔥 <span class="d-none d-md-inline">Cylinder Balance (CHT 1-4 Dispersion)</span><span class="d-md-none">Cylinders</span>
                             </button>
                         </li>
                         <li class="nav-item" role="presentation">
                             <button class="nav-link fw-bold small py-1" id="tab-power" data-bs-toggle="pill" data-bs-target="#content-power" type="button" onclick="renderEngineHealthTab('power')">
-                                ⚙️ Power & Fuel Load (% Power / GPH)
+                                ⚙️ <span class="d-none d-md-inline">Power &amp; Fuel Load (% Power / GPH)</span><span class="d-md-none">Power</span>
                             </button>
                         </li>
                         <li class="nav-item" role="presentation">
                             <button class="nav-link fw-bold small py-1" id="tab-summary" data-bs-toggle="pill" data-bs-target="#content-summary" type="button" onclick="renderEngineHealthTab('summary')">
-                                📈 Regression Insights & Summary
+                                📈 <span class="d-none d-md-inline">Regression Insights &amp; Summary</span><span class="d-md-none">Summary</span>
                             </button>
                         </li>
                     </ul>

@@ -1364,6 +1364,14 @@ class TestResponsivePages:
                 assert sheet_id in page_html, f"Missing {sheet_id} on {path}"
                 if path == "/multi_flight_stats":
                     assert 'class="modal-dialog modal-xl modal-dialog-centered" style="max-width: 96vw !important;' not in page_html
+                    assert "cal-header-actions" in page_html
+                    assert 'id="engineHealthTabs"' in page_html
+                    assert "cal-kpi-cell" in page_html
+
+            ms_js_res = auth_client.get("/static/multi_stats.js")
+            assert ms_js_res.status_code == 200
+            ms_js = ms_js_res.data.decode("utf-8")
+            assert "cal-cell-tas" in ms_js
 
             css_res = auth_client.get("/static/aerofuel/css/style.css")
             assert css_res.status_code == 200
