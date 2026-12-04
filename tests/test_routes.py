@@ -1282,5 +1282,34 @@ class TestOilInterval:
             assert "setOilIntervalPreset(100)" in html
 
 
+class TestResponsivePages:
+    """Tests for cross-page mobile & foldable responsive markup."""
+
+    def test_all_pages_include_viewport_fit_cover(self, app, auth_client):
+        with app.app_context():
+            for path in [
+                "/",
+                "/analyzer",
+                "/multi_flight_stats",
+                "/live_map",
+                "/fuel_map",
+                "/wiring",
+                "/gami",
+            ]:
+                res = auth_client.get(path)
+                assert res.status_code == 200, f"Unexpected status {res.status_code} for {path}"
+                html = res.data.decode("utf-8")
+                assert "viewport-fit=cover" in html, f"Missing viewport-fit=cover on {path}"
+                if path == "/analyzer":
+                    assert "analyzer-navbar-inner" in html
+
+    def test_login_page_includes_viewport_fit_cover(self, app, client):
+        with app.app_context():
+            login_res = client.get("/login")
+            assert login_res.status_code == 200
+            assert "viewport-fit=cover" in login_res.data.decode("utf-8")
+
+
+
 
 

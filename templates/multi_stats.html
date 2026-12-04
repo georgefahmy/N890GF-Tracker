@@ -2,14 +2,45 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#212529">
     <title>Multi-Flight Fleet Statistics</title>
     {% include 'dark_mode.html' %}
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
     <style>
+        html {
+            background-color: #f8f9fa;
+            scroll-padding-top: calc(64px + env(safe-area-inset-top, 0px));
+        }
+        html:has(body.dark-mode) {
+            background-color: #121212;
+        }
+        body {
+            padding-top: calc(62px + env(safe-area-inset-top, 0px));
+            padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+            overflow-wrap: break-word;
+        }
+        .navbar {
+            left: 0;
+            right: 0;
+            padding-top: calc(0.4rem + env(safe-area-inset-top, 0px));
+            padding-bottom: 0.4rem;
+            padding-left: env(safe-area-inset-left, 0px);
+            padding-right: env(safe-area-inset-right, 0px);
+        }
+        .multi-navbar-inner {
+            display: flex;
+            flex-wrap: nowrap !important;
+            align-items: center;
+            gap: 0.35rem;
+        }
+        .multi-main-container {
+            padding-left: max(0.5rem, env(safe-area-inset-left, 0px)) !important;
+            padding-right: max(0.5rem, env(safe-area-inset-right, 0px)) !important;
+        }
         .table-responsive-sticky {
-            max-height: 75vh;
+            max-height: min(75vh, calc(100dvh - 210px));
             overflow-y: auto;
             -webkit-overflow-scrolling: touch;
         }
@@ -88,10 +119,10 @@
         }
         @media (max-width: 768px) {
             body {
-                padding-top: 60px !important;
+                padding-top: calc(56px + env(safe-area-inset-top, 0px)) !important;
             }
             .table-responsive-sticky {
-                max-height: 60vh;
+                max-height: 60dvh;
             }
             .table {
                 font-size: 0.82rem;
@@ -110,17 +141,38 @@
                 font-size: 0.95rem !important;
             }
         }
+        @media (max-width: 575.98px) {
+            .multi-navbar-inner .navbar-brand {
+                font-size: 0.92rem;
+                margin-right: 0;
+                gap: 0.3rem !important;
+                white-space: nowrap;
+            }
+            .multi-navbar-inner .navbar-brand .badge {
+                font-size: 0.62rem !important;
+                padding: 0.22em 0.42em;
+            }
+            .multi-navbar-inner .btn-sm {
+                padding: 0.24rem 0.45rem;
+                font-size: 0.78rem;
+            }
+            .multi-navbar-inner > .d-flex {
+                gap: 0.35rem !important;
+            }
+        }
     </style>
     <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
 </head>
 
-<body style="padding-top: 70px;">
+<body>
 
     <!-- NAVBAR -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top" style="z-index: 1060; overflow: visible;">
-        <div class="container-fluid" style="overflow: visible;">
-            <div class="d-flex align-items-center gap-2">
-                <a href="/" class="btn btn-outline-light btn-sm" title="Back to Flight Tracker"><i class="bi bi-house-door-fill"></i> Home</a>
+        <div class="container-fluid multi-navbar-inner" style="overflow: visible;">
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                <a href="/" class="btn btn-outline-light btn-sm d-flex align-items-center gap-1" title="Back to Flight Tracker" aria-label="Back to Flight Tracker">
+                    <i class="bi bi-house-door-fill" aria-hidden="true"></i> <span class="d-none d-sm-inline">Home</span>
+                </a>
                 <a class="navbar-brand fw-bold mb-0 py-0 ms-1 d-flex align-items-center gap-2" href="/multi_flight_stats">
                     <span>✈️ N890GF</span>
                     <span class="badge text-light" style="font-size: 0.7rem; font-weight: 600; background: #8b5cf6;">Multi-Stats</span>
@@ -133,12 +185,12 @@
             </div>
 
             <div class="d-flex align-items-center gap-2 ms-auto flex-shrink-0">
-                <button id="themeToggle" class="btn btn-sm btn-outline-light" title="Toggle theme">🌙</button>
+                <button id="themeToggle" class="btn btn-sm btn-outline-light" title="Toggle theme" aria-label="Toggle dark mode">🌙</button>
             </div>
         </div>
     </nav>
 
-    <div class="container-fluid px-2 px-md-4 py-3">
+    <div class="container-fluid px-2 px-md-4 py-3 multi-main-container">
 
         <!-- HEADER -->
         <div class="d-flex justify-content-between align-items-center mb-3">
@@ -277,7 +329,7 @@
                     </div>
                 </div>
             </div>
-            <div class="card-body p-0 table-responsive table-responsive-sticky">
+            <div class="card-body p-0 table-responsive table-responsive-sticky" tabindex="0" role="region" aria-label="Flight Log Summary">
                 <table class="table table-hover align-middle mb-0 text-nowrap">
                     <thead class="table-light table-sticky-header">
                         <tr>
@@ -345,7 +397,7 @@
                             </div>
                         </div>
                         <div class="card-body p-2">
-                            <div id="airspeedCalMapDiv" style="height: 380px; width: 100%;"></div>
+                            <div id="airspeedCalMapDiv" style="height: clamp(240px, 45dvh, 380px); width: 100%;"></div>
                             <div class="d-flex align-items-center gap-3 mt-2 px-2 bg-light rounded py-1 border">
                                 <div class="flex-grow-1 d-flex align-items-center gap-2">
                                     <span class="extra-small text-muted text-nowrap">Timeline Scrub:</span>

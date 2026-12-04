@@ -56,7 +56,30 @@ body.dark-mode .wiring-app,
 .wiring-shell {
     max-width: 1480px;
     margin: 0 auto;
-    padding: 0.75rem 1rem 2.5rem;
+    padding: 0.75rem max(1rem, env(safe-area-inset-right, 0px)) calc(2.5rem + env(safe-area-inset-bottom, 0px)) max(1rem, env(safe-area-inset-left, 0px));
+}
+
+@media (max-width: 575.98px) {
+    .wiring-shell {
+        padding: 0.5rem max(0.5rem, env(safe-area-inset-right, 0px)) calc(2rem + env(safe-area-inset-bottom, 0px)) max(0.5rem, env(safe-area-inset-left, 0px));
+    }
+    .wiring-hero {
+        padding: 0.65rem 0.75rem;
+        gap: 0.65rem;
+    }
+    .wiring-hero-title {
+        font-size: 1.05rem;
+    }
+    .wiring-tablist {
+        display: flex;
+        width: 100%;
+    }
+    .wiring-tab-btn {
+        flex: 1 1 0;
+        justify-content: center;
+        padding: 0.4rem 0.45rem;
+        font-size: 0.8rem;
+    }
 }
 
 /* Header & Tab Navigation */
