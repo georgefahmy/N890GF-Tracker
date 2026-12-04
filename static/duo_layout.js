@@ -49,7 +49,31 @@
         return null;
     }
 
+    function closeAllSheets() {
+        var sheets = document.querySelectorAll('.duo-bottom-sheet.active');
+        for (var i = 0; i < sheets.length; i++) {
+            sheets[i].classList.remove('active');
+        }
+        var backdrop = document.getElementById('duo-sheet-backdrop');
+        if (backdrop) {
+            backdrop.classList.remove('active');
+        }
+    }
+
+    function toggleSheet(sheetId) {
+        var sheet = document.getElementById(sheetId);
+        var backdrop = document.getElementById('duo-sheet-backdrop');
+        if (!sheet || !backdrop) return;
+        var isActive = sheet.classList.contains('active');
+        closeAllSheets();
+        if (!isActive) {
+            sheet.classList.add('active');
+            backdrop.classList.add('active');
+        }
+    }
+
     function clearDuoSideRail() {
+        closeAllSheets();
         var root = document.documentElement;
         if (!root) return;
         for (var i = 0; i < ROOT_CLASSES.length; i++) {
@@ -111,6 +135,16 @@
     }
 
     window.updateDuoSideRail = updateDuoSideRail;
+    window.DuoSheet = {
+        toggle: toggleSheet,
+        closeAll: closeAllSheets
+    };
+
+    document.addEventListener('keydown', function (e) {
+        if (e && e.key === 'Escape') {
+            closeAllSheets();
+        }
+    });
 
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', function () {

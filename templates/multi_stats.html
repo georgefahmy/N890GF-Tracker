@@ -8,6 +8,7 @@
     {% include 'dark_mode.html' %}
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='duo_layout.css') }}">
     <style>
         html {
             background-color: #f8f9fa;
@@ -158,6 +159,26 @@
             }
             .multi-navbar-inner > .d-flex {
                 gap: 0.35rem !important;
+            }
+        }
+        .modal-backdrop {
+            z-index: 1080 !important;
+        }
+        .modal {
+            z-index: 1085 !important;
+        }
+        @media (max-width: 860px) {
+            html.duo-side-rail-right .navbar {
+                padding-right: max(env(safe-area-inset-right, 0px), var(--duo-rail-inset, 0px));
+            }
+            html.duo-side-rail-left .navbar {
+                padding-left: max(env(safe-area-inset-left, 0px), var(--duo-rail-inset, 0px));
+            }
+            html.duo-side-rail-right .multi-main-container {
+                padding-right: max(0.5rem, env(safe-area-inset-right, 0px), calc(var(--duo-rail-width, 58px) + var(--duo-rail-edge-offset, 8px) + 8px)) !important;
+            }
+            html.duo-side-rail-left .multi-main-container {
+                padding-left: max(0.5rem, env(safe-area-inset-left, 0px), calc(var(--duo-rail-width, 58px) + var(--duo-rail-edge-offset, 8px) + 8px)) !important;
             }
         }
     </style>
@@ -627,8 +648,106 @@
         </div>
     </div>
 
+    <!-- iPhone Duo Side-Rail Dock -->
+    <nav id="multiStatsDuoRail" class="duo-side-dock" aria-label="Multi-Stats Quick Controls">
+        <button type="button" class="duo-dock-btn" onclick="duoToggleFleetCharts()" title="Toggle Fleet Trend Charts">
+            <span class="duo-dock-icon">📈</span>
+            <span class="duo-dock-label">Charts</span>
+        </button>
+        <button type="button" class="duo-dock-btn" onclick="duoScrollToTable()" title="Jump to Flight Summary Table">
+            <span class="duo-dock-icon">📋</span>
+            <span class="duo-dock-label">Table</span>
+        </button>
+        <button type="button" class="duo-dock-btn" onclick="window.DuoSheet && window.DuoSheet.closeAll(); if (typeof openEngineHealthModal === 'function') openEngineHealthModal();" title="Engine Health &amp; Cooling">
+            <span class="duo-dock-icon">🔥</span>
+            <span class="duo-dock-label">Engine</span>
+        </button>
+        <button type="button" class="duo-dock-btn" onclick="window.DuoSheet && window.DuoSheet.closeAll(); if (typeof openAirspeedCalibrationsModal === 'function') openAirspeedCalibrationsModal();" title="Airspeed Calibrations">
+            <span class="duo-dock-icon">✈️</span>
+            <span class="duo-dock-label">Calib</span>
+        </button>
+        <button type="button" class="duo-dock-btn accent" onclick="window.DuoSheet && window.DuoSheet.toggle('multiStatsDuoSheet')" title="Search &amp; Navigation">
+            <span class="duo-dock-icon">🧭</span>
+            <span class="duo-dock-label">More</span>
+        </button>
+    </nav>
+
+    <div id="duo-sheet-backdrop" class="duo-sheet-backdrop" onclick="window.DuoSheet && window.DuoSheet.closeAll()"></div>
+
+    <div id="multiStatsDuoSheet" class="duo-bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="multiStatsDuoSheetTitle">
+        <div class="duo-sheet-handle-bar">
+            <div class="duo-sheet-handle"></div>
+        </div>
+        <div class="duo-sheet-header">
+            <h6 class="duo-sheet-title" id="multiStatsDuoSheetTitle">📊 Multi-Stats Tools &amp; Workspaces</h6>
+            <button type="button" class="btn-close btn-close-white" onclick="window.DuoSheet && window.DuoSheet.closeAll()" aria-label="Close"></button>
+        </div>
+        <div class="duo-sheet-body">
+            <div class="duo-sheet-section-title">Quick Actions</div>
+            <div class="duo-sheet-grid">
+                <button type="button" class="duo-sheet-card" style="border-left: 3px solid #38bdf8;" onclick="duoFocusFlightSearch()">
+                    <span class="duo-sheet-card-icon">🔍</span>
+                    <span class="duo-sheet-card-title">Search Flights</span>
+                    <span class="duo-sheet-card-desc">Filter table by date or file</span>
+                </button>
+                <button type="button" class="duo-sheet-card" style="border-left: 3px solid #a855f7;" onclick="duoToggleFleetCharts(true)">
+                    <span class="duo-sheet-card-icon">📈</span>
+                    <span class="duo-sheet-card-title">Trend Charts</span>
+                    <span class="duo-sheet-card-desc">Expand/collapse Plotly trends</span>
+                </button>
+                <button type="button" class="duo-sheet-card" style="border-left: 3px solid #f59e0b;" onclick="window.DuoSheet && window.DuoSheet.closeAll(); if (typeof openEngineHealthModal === 'function') openEngineHealthModal();">
+                    <span class="duo-sheet-card-icon">🔥</span>
+                    <span class="duo-sheet-card-title">Engine Health</span>
+                    <span class="duo-sheet-card-desc">CHT, OAT &amp; power trends</span>
+                </button>
+                <button type="button" class="duo-sheet-card" style="border-left: 3px solid #0d6efd;" onclick="window.DuoSheet && window.DuoSheet.closeAll(); if (typeof openAirspeedCalibrationsModal === 'function') openAirspeedCalibrationsModal();">
+                    <span class="duo-sheet-card-icon">✈️</span>
+                    <span class="duo-sheet-card-title">Calibrations</span>
+                    <span class="duo-sheet-card-desc">Compare saved 4-way runs</span>
+                </button>
+            </div>
+
+            <div class="duo-sheet-section-title">Workspaces</div>
+            <div class="duo-sheet-app-row">
+                <a href="/" class="duo-sheet-app-pill">🏠 Home</a>
+                <a href="/analyzer" class="duo-sheet-app-pill">📈 Analyzer</a>
+                <a href="/live_map" class="duo-sheet-app-pill">📡 Live Map</a>
+                <a href="/fuel_map" class="duo-sheet-app-pill">🗺️ Fuel $$</a>
+                <button type="button" class="duo-sheet-app-pill" onclick="window.DuoSheet && window.DuoSheet.closeAll(); window.scrollTo({ top: 0, behavior: 'smooth' });">⬆️ Top</button>
+            </div>
+        </div>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="/static/airspeed_calibration.js?v=20261112_3"></script>
     <script src="/static/multi_stats.js?v=20261112_3"></script>
+    <script>
+        function duoToggleFleetCharts(closeSheet) {
+            if (closeSheet && window.DuoSheet) window.DuoSheet.closeAll();
+            var collapseEl = document.getElementById('fleetChartsCollapse');
+            var headerEl = document.getElementById('chartsToggleHeader');
+            if (collapseEl && window.bootstrap) {
+                bootstrap.Collapse.getOrCreateInstance(collapseEl).toggle();
+            }
+            if (headerEl) {
+                headerEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+        function duoScrollToTable() {
+            var inputEl = document.getElementById('searchFlightInput');
+            if (inputEl) {
+                inputEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+        function duoFocusFlightSearch() {
+            if (window.DuoSheet) window.DuoSheet.closeAll();
+            var inputEl = document.getElementById('searchFlightInput');
+            if (inputEl) {
+                inputEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                setTimeout(function() { inputEl.focus(); }, 180);
+            }
+        }
+    </script>
+    <script src="{{ url_for('static', filename='duo_layout.js') }}"></script>
 </body>
 </html>

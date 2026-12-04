@@ -2371,12 +2371,6 @@ def multi_flight_stats_page():
     return render_template("multi_stats.html", is_logged_in=is_logged_in)
 
 
-@app.route("/wiring")
-def wiring_page():
-    is_logged_in = current_user.is_authenticated
-    return render_template("wiring.html", is_logged_in=is_logged_in)
-
-
 MULTI_STATS_CACHE_FILE = os.path.join(CACHE_DIR, "multi_stats_cache.json")
 
 

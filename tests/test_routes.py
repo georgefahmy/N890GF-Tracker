@@ -1293,7 +1293,6 @@ class TestResponsivePages:
                 "/multi_flight_stats",
                 "/live_map",
                 "/fuel_map",
-                "/wiring",
                 "/gami",
             ]:
                 res = auth_client.get(path)
@@ -1323,8 +1322,15 @@ class TestResponsivePages:
             assert js_res.status_code == 200
             js = js_res.data.decode("utf-8")
             assert "updateDuoSideRail" in js
+            assert "DuoSheet" in js
             assert "duo-side-rail-right" in js
             assert "duo-side-rail-left" in js
+
+            duo_css_res = auth_client.get("/static/duo_layout.css")
+            assert duo_css_res.status_code == 200
+            duo_css = duo_css_res.data.decode("utf-8")
+            assert ".duo-side-dock" in duo_css
+            assert ".duo-bottom-sheet" in duo_css
 
             index_res = auth_client.get("/")
             assert index_res.status_code == 200
@@ -1338,11 +1344,37 @@ class TestResponsivePages:
             fuel_html = fuel_res.data.decode("utf-8")
             assert "duo_layout.js" in fuel_html
 
+            for path, rail_id, sheet_id in [
+                ("/analyzer", "analyzerDuoRail", "analyzerDuoSheet"),
+                ("/multi_flight_stats", "multiStatsDuoRail", "multiStatsDuoSheet"),
+                ("/live_map", "liveMapDuoRail", "liveMapDuoSheet"),
+                ("/gami", "gamiDuoRail", "gamiDuoSheet"),
+            ]:
+                page_res = auth_client.get(path)
+                assert page_res.status_code == 200, f"Unexpected status {page_res.status_code} for {path}"
+                page_html = page_res.data.decode("utf-8")
+                assert "duo_layout.css" in page_html, f"Missing duo_layout.css on {path}"
+                assert "duo_layout.js" in page_html, f"Missing duo_layout.js on {path}"
+                assert rail_id in page_html, f"Missing {rail_id} on {path}"
+                assert sheet_id in page_html, f"Missing {sheet_id} on {path}"
+
             css_res = auth_client.get("/static/aerofuel/css/style.css")
             assert css_res.status_code == 200
             css = css_res.data.decode("utf-8")
             assert "duo-side-rail-right" in css
             assert "duo-side-rail-left" in css
+
+    def test_skyart_and_wiring_removed(self, app, auth_client):
+        with app.app_context():
+            wiring_res = auth_client.get("/wiring")
+            assert wiring_res.status_code == 404
+
+            for path in ["/", "/analyzer", "/multi_flight_stats", "/live_map", "/fuel_map"]:
+                res = auth_client.get(path)
+                assert res.status_code == 200
+                html = res.data.decode("utf-8")
+                assert "skyart.n890gf.com" not in html, f"Found skyart link on {path}"
+                assert 'href="/wiring"' not in html, f"Found wiring link on {path}"
 
 
 

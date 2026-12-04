@@ -8,6 +8,7 @@
     <!-- Bootstrap 5.3 CSS & Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='duo_layout.css') }}">
     <style>
         /* Base full screen setup */
         body, html {
@@ -338,6 +339,27 @@
                 font-size: 0.78rem;
             }
         }
+        @media (max-width: 860px) {
+            html.duo-side-rail-right .adsb-header {
+                padding-right: max(10px, env(safe-area-inset-right, 0px), var(--duo-rail-inset, 0px));
+            }
+            html.duo-side-rail-left .adsb-header {
+                padding-left: max(10px, env(safe-area-inset-left, 0px), var(--duo-rail-inset, 0px));
+            }
+            html.duo-side-rail-right .iframe-container {
+                padding-right: max(env(safe-area-inset-right, 0px), var(--duo-rail-inset, 0px));
+            }
+            html.duo-side-rail-left .iframe-container {
+                padding-left: max(env(safe-area-inset-left, 0px), var(--duo-rail-inset, 0px));
+            }
+            html.duo-side-rail-right .active-filter-bar {
+                max-width: calc(100dvw - var(--duo-rail-inset, 0px) - 24px);
+            }
+            html.duo-side-rail-left .active-filter-bar {
+                left: max(12px, var(--duo-rail-inset, 0px));
+                max-width: calc(100dvw - var(--duo-rail-inset, 0px) - 24px);
+            }
+        }
     </style>
 </head>
 <body>
@@ -567,6 +589,75 @@
         <iframe id="adsbIframe" src="" width="100%" height="100%" style="border:none;" allow="geolocation; fullscreen; clipboard-read; clipboard-write; storage-access;" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
     </div>
 
+    <!-- iPhone Duo Side-Rail Dock -->
+    <nav id="liveMapDuoRail" class="duo-side-dock" aria-label="Live Traffic Quick Controls">
+        <button type="button" class="duo-dock-btn" onclick="if (typeof quickTrackN890GF === 'function') quickTrackN890GF()" title="Quick lock onto N890GF">
+            <span class="duo-dock-icon">⭐</span>
+            <span class="duo-dock-label">890GF</span>
+        </button>
+        <button type="button" class="duo-dock-btn" onclick="if (typeof quickFilterRVs === 'function') quickFilterRVs()" title="Filter by Van's RVs (^RV)">
+            <span class="duo-dock-icon">✈️</span>
+            <span class="duo-dock-label">RVs</span>
+        </button>
+        <button type="button" class="duo-dock-btn" onclick="if (typeof quickCenterE16 === 'function') quickCenterE16()" title="Center on San Martin (E16)">
+            <span class="duo-dock-icon">📍</span>
+            <span class="duo-dock-label">E16</span>
+        </button>
+        <button type="button" class="duo-dock-btn danger" onclick="if (typeof quickSquawk7700 === 'function') quickSquawk7700()" title="Search active 7700 emergency squawks">
+            <span class="duo-dock-icon">🚨</span>
+            <span class="duo-dock-label">7700</span>
+        </button>
+        <button type="button" class="duo-dock-btn accent" onclick="window.DuoSheet && window.DuoSheet.toggle('liveMapDuoSheet')" title="Radar Controls &amp; Workspaces">
+            <span class="duo-dock-icon">⚙️</span>
+            <span class="duo-dock-label">More</span>
+        </button>
+    </nav>
+
+    <div id="duo-sheet-backdrop" class="duo-sheet-backdrop" onclick="window.DuoSheet && window.DuoSheet.closeAll()"></div>
+
+    <div id="liveMapDuoSheet" class="duo-bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="liveMapDuoSheetTitle">
+        <div class="duo-sheet-handle-bar">
+            <div class="duo-sheet-handle"></div>
+        </div>
+        <div class="duo-sheet-header">
+            <h6 class="duo-sheet-title" id="liveMapDuoSheetTitle">📡 Live Traffic Controls</h6>
+            <button type="button" class="btn-close btn-close-white" onclick="window.DuoSheet && window.DuoSheet.closeAll()" aria-label="Close"></button>
+        </div>
+        <div class="duo-sheet-body">
+            <div class="duo-sheet-section-title">Map &amp; Filter Actions</div>
+            <div class="duo-sheet-grid">
+                <button type="button" class="duo-sheet-card" style="border-left: 3px solid #38bdf8;" onclick="duoOpenAdsbFilters()">
+                    <span class="duo-sheet-card-icon">🎛️</span>
+                    <span class="duo-sheet-card-title">Open Filters</span>
+                    <span class="duo-sheet-card-desc">Altitude, reg, squawk &amp; sources</span>
+                </button>
+                <button type="button" class="duo-sheet-card" style="border-left: 3px solid #10b981;" onclick="window.DuoSheet && window.DuoSheet.closeAll(); if (typeof refreshAdsbMap === 'function') refreshAdsbMap();">
+                    <span class="duo-sheet-card-icon">🔄</span>
+                    <span class="duo-sheet-card-title">Reload Map</span>
+                    <span class="duo-sheet-card-desc">Refresh live ADS-B feed</span>
+                </button>
+                <button type="button" class="duo-sheet-card" style="border-left: 3px solid #f59e0b;" onclick="window.DuoSheet && window.DuoSheet.closeAll(); if (typeof clearAllFilters === 'function') clearAllFilters();">
+                    <span class="duo-sheet-card-icon">🧹</span>
+                    <span class="duo-sheet-card-title">Clear Filters</span>
+                    <span class="duo-sheet-card-desc">Reset radar search &amp; chips</span>
+                </button>
+                <a id="liveMapExternalLink" href="https://globe.adsbexchange.com/" target="_blank" rel="noopener noreferrer" class="duo-sheet-card" style="border-left: 3px solid #a855f7;" onclick="window.DuoSheet && window.DuoSheet.closeAll();">
+                    <span class="duo-sheet-card-icon">↗️</span>
+                    <span class="duo-sheet-card-title">Open Full Tab</span>
+                    <span class="duo-sheet-card-desc">Launch ADS-B Exchange directly</span>
+                </a>
+            </div>
+
+            <div class="duo-sheet-section-title">Workspaces</div>
+            <div class="duo-sheet-app-row">
+                <a href="/" class="duo-sheet-app-pill">🏠 Home</a>
+                <a href="/analyzer" class="duo-sheet-app-pill">📈 Analyzer</a>
+                <a href="/fuel_map" class="duo-sheet-app-pill">🗺️ Fuel $$</a>
+                <a href="/multi_flight_stats" class="duo-sheet-app-pill">📊 Multi-Stats</a>
+            </div>
+        </div>
+    </div>
+
     <!-- Bootstrap 5.3 JS Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
@@ -733,6 +824,10 @@
             const extBtn = document.getElementById('openExternalBtn');
             if (extBtn) {
                 extBtn.href = targetUrl;
+            }
+            const duoExtBtn = document.getElementById('liveMapExternalLink');
+            if (duoExtBtn) {
+                duoExtBtn.href = targetUrl;
             }
             renderActiveFilterChips();
             updateUIIndicators();
@@ -1098,6 +1193,17 @@
             // Initial render
             updateIframe();
         });
+
+        function duoOpenAdsbFilters() {
+            if (window.DuoSheet) window.DuoSheet.closeAll();
+            const btn = document.getElementById('filtersDropdownBtn');
+            if (btn && window.bootstrap) {
+                setTimeout(function() {
+                    bootstrap.Dropdown.getOrCreateInstance(btn).show();
+                }, 120);
+            }
+        }
     </script>
+    <script src="{{ url_for('static', filename='duo_layout.js') }}"></script>
 </body>
 </html>

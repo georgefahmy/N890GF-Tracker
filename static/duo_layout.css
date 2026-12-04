@@ -1,0 +1,293 @@
+/* Shared iPhone Duo Side-Rail Dock & Quick Action Sheets */
+.duo-side-dock,
+.duo-sheet-backdrop,
+.duo-bottom-sheet {
+    display: none !important;
+}
+
+@media (max-width: 860px) {
+    html.duo-side-rail .duo-side-dock {
+        display: flex !important;
+        position: fixed;
+        top: max(185px, 28dvh);
+        bottom: max(16px, env(safe-area-inset-bottom, 0px));
+        width: var(--duo-rail-width, 58px);
+        max-width: none;
+        height: fit-content;
+        max-height: calc(100dvh - max(185px, 28dvh) - max(16px, env(safe-area-inset-bottom, 0px)));
+        margin: auto 0;
+        z-index: 1045;
+        flex-direction: column;
+        justify-content: center;
+        align-items: stretch;
+        gap: 6px;
+        padding: 8px 4px;
+        background: rgba(15, 23, 42, 0.9);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 28px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.55), 0 0 16px rgba(56, 189, 248, 0.16);
+        overflow-y: auto;
+        scrollbar-width: none;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    html.duo-side-rail .duo-side-dock::-webkit-scrollbar {
+        display: none;
+    }
+
+    html.duo-side-rail-right .duo-side-dock {
+        left: auto;
+        right: var(--duo-rail-edge-offset, 8px);
+    }
+
+    html.duo-side-rail-left .duo-side-dock {
+        right: auto;
+        left: var(--duo-rail-edge-offset, 8px);
+    }
+
+    html.duo-side-rail .duo-dock-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        width: 100%;
+        min-width: 44px;
+        min-height: 46px;
+        flex: 0 0 auto;
+        padding: 5px 2px;
+        border: none;
+        border-radius: 18px;
+        background: transparent;
+        color: #94a3b8;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+        user-select: none;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    html.duo-side-rail .duo-dock-btn:hover,
+    html.duo-side-rail .duo-dock-btn:focus-visible {
+        color: #f8fafc;
+        outline: none;
+    }
+
+    html.duo-side-rail .duo-dock-btn.active {
+        color: #38bdf8;
+        background: rgba(56, 189, 248, 0.16);
+    }
+
+    html.duo-side-rail .duo-dock-btn.active .duo-dock-icon {
+        transform: scale(1.1);
+    }
+
+    html.duo-side-rail .duo-dock-btn.accent {
+        background: linear-gradient(135deg, #0284c7, #0369a1);
+        color: #ffffff;
+        border-radius: 20px;
+        box-shadow: 0 4px 12px rgba(2, 132, 199, 0.4);
+    }
+
+    html.duo-side-rail .duo-dock-btn.accent:hover {
+        background: linear-gradient(135deg, #0369a1, #075985);
+        color: #ffffff;
+    }
+
+    html.duo-side-rail .duo-dock-btn.danger {
+        color: #f87171;
+    }
+
+    html.duo-side-rail .duo-dock-icon {
+        font-size: 1.08rem;
+        line-height: 1;
+        transition: transform 0.18s ease;
+    }
+
+    html.duo-side-rail .duo-dock-label {
+        font-size: 0.54rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        line-height: 1.05;
+        white-space: nowrap;
+    }
+
+    /* Slide-Up Backdrop & Bottom Sheet */
+    html.duo-side-rail .duo-sheet-backdrop {
+        display: block !important;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.65);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        z-index: 1065;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.24s ease;
+    }
+
+    html.duo-side-rail .duo-sheet-backdrop.active {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    html.duo-side-rail .duo-bottom-sheet {
+        display: block !important;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 1070;
+        background: #1e293b;
+        color: #f8fafc;
+        border-top: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 20px 20px 0 0;
+        box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.65);
+        transform: translateY(100%);
+        transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        max-height: 85dvh;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-left: env(safe-area-inset-left, 0px);
+        padding-right: env(safe-area-inset-right, 0px);
+        padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    }
+
+    html.duo-side-rail-right .duo-bottom-sheet {
+        padding-right: max(env(safe-area-inset-right, 0px), var(--duo-rail-inset, 0px));
+    }
+
+    html.duo-side-rail-left .duo-bottom-sheet {
+        padding-left: max(env(safe-area-inset-left, 0px), var(--duo-rail-inset, 0px));
+    }
+
+    html.duo-side-rail .duo-bottom-sheet.active {
+        transform: translateY(0);
+    }
+
+    html.duo-side-rail .duo-sheet-handle-bar {
+        display: flex;
+        justify-content: center;
+        padding-top: 8px;
+        padding-bottom: 4px;
+    }
+
+    html.duo-side-rail .duo-sheet-handle {
+        width: 38px;
+        height: 4px;
+        border-radius: 2px;
+        background: rgba(255, 255, 255, 0.3);
+    }
+
+    html.duo-side-rail .duo-sheet-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 16px 12px 16px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    html.duo-side-rail .duo-sheet-title {
+        font-weight: 700;
+        font-size: 0.95rem;
+        color: #38bdf8;
+        margin: 0;
+    }
+
+    html.duo-side-rail .duo-sheet-body {
+        padding: 12px 14px;
+    }
+
+    html.duo-side-rail .duo-sheet-section-title {
+        font-size: 0.68rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #94a3b8;
+        margin: 0 0 8px 2px;
+    }
+
+    html.duo-side-rail .duo-sheet-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-bottom: 12px;
+    }
+
+    html.duo-side-rail .duo-sheet-card {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 10px 11px;
+        border-radius: 12px;
+        background: rgba(15, 23, 42, 0.72);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: #f8fafc;
+        text-decoration: none;
+        width: 100%;
+        text-align: left;
+        cursor: pointer;
+        transition: all 0.18s ease;
+    }
+
+    html.duo-side-rail .duo-sheet-card:hover,
+    html.duo-side-rail .duo-sheet-card:active {
+        background: rgba(56, 189, 248, 0.15);
+        border-color: #38bdf8;
+        color: #ffffff;
+    }
+
+    html.duo-side-rail .duo-sheet-card-icon {
+        font-size: 1.2rem;
+        line-height: 1.1;
+        margin-bottom: 4px;
+    }
+
+    html.duo-side-rail .duo-sheet-card-title {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: #f1f5f9;
+        line-height: 1.2;
+    }
+
+    html.duo-side-rail .duo-sheet-card-desc {
+        font-size: 0.66rem;
+        color: #94a3b8;
+        margin-top: 2px;
+        line-height: 1.15;
+    }
+
+    html.duo-side-rail .duo-sheet-app-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    html.duo-side-rail .duo-sheet-app-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 7px 11px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.72);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        color: #e2e8f0;
+        text-decoration: none;
+        font-size: 0.75rem;
+        font-weight: 600;
+        min-height: 36px;
+        cursor: pointer;
+        transition: all 0.18s ease;
+    }
+
+    html.duo-side-rail .duo-sheet-app-pill:hover,
+    html.duo-side-rail .duo-sheet-app-pill:active {
+        background: rgba(56, 189, 248, 0.18);
+        border-color: #38bdf8;
+        color: #ffffff;
+    }
+}
