@@ -2413,6 +2413,29 @@ function renderEngineHealthTab(tabKey) {
     const isDarkMode = document.body.classList.contains("dark-mode") || document.documentElement.getAttribute("data-bs-theme") === "dark";
     const textColor = isDarkMode ? '#f8f9fa' : '#212529';
     const gridColor = isDarkMode ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.08)';
+    const isCompact = window.innerWidth < 640;
+    const plotConfig = { responsive: true, displayModeBar: !isCompact };
+    const buildEngineLayout = (desktopTitle, compactTitle, xTitle, yTitle) => ({
+        title: {
+            text: isCompact ? compactTitle : desktopTitle,
+            y: isCompact ? 0.97 : 0.96,
+            x: 0.5,
+            xanchor: 'center',
+            font: { color: textColor, size: isCompact ? 12 : 15 }
+        },
+        xaxis: { title: xTitle, gridcolor: gridColor, font: { color: textColor } },
+        yaxis: { title: yTitle, gridcolor: gridColor, font: { color: textColor } },
+        paper_bgcolor: 'transparent',
+        plot_bgcolor: 'transparent',
+        margin: { l: isCompact ? 46 : 60, r: isCompact ? 14 : 40, t: isCompact ? 88 : 80, b: 48 },
+        legend: {
+            orientation: 'h',
+            x: 0.5,
+            xanchor: 'center',
+            y: isCompact ? 1.14 : 1.15,
+            font: { color: textColor, size: isCompact ? 10 : 12 }
+        }
+    });
 
     if (tabKey === 'thermal') {
         // --- TAB 1: Thermal Efficiency & OAT ---
@@ -2478,17 +2501,14 @@ function renderEngineHealthTab(tabKey) {
             hoverinfo: 'text'
         };
 
-        const layout = {
-            title: { text: 'Engine Thermal Load (Max CHT & Oil Temp) vs. Outside Air Temp (OAT)', y: 0.96, x: 0.5, xanchor: 'center', font: { color: textColor, size: 15 } },
-            xaxis: { title: 'Outside Air Temperature (°F)', gridcolor: gridColor, font: { color: textColor } },
-            yaxis: { title: 'Temperature (°F)', gridcolor: gridColor, font: { color: textColor } },
-            paper_bgcolor: 'transparent',
-            plot_bgcolor: 'transparent',
-            margin: { l: 60, r: 40, t: 80, b: 50 },
-            legend: { orientation: 'h', x: 0.5, xanchor: 'center', y: 1.15, font: { color: textColor } }
-        };
+        const layout = buildEngineLayout(
+            'Engine Thermal Load (Max CHT & Oil Temp) vs. Outside Air Temp (OAT)',
+            'Thermal Load<br>(Max CHT & Oil Temp vs OAT)',
+            'Outside Air Temperature (°F)',
+            'Temperature (°F)'
+        );
 
-        Plotly.newPlot(div, [traceCHT, traceFit, traceOil], layout, { responsive: true });
+        Plotly.newPlot(div, [traceCHT, traceFit, traceOil], layout, plotConfig);
 
     } else if (tabKey === 'altitude') {
         // --- TAB 2: Density Altitude & TAS ---
@@ -2517,17 +2537,14 @@ function renderEngineHealthTab(tabKey) {
             hoverinfo: 'text'
         };
 
-        const layout = {
-            title: { text: 'Max CHT vs. Density Altitude (Color-Coded by True Airspeed)', y: 0.96, x: 0.5, xanchor: 'center', font: { color: textColor, size: 15 } },
-            xaxis: { title: 'Density Altitude (feet)', gridcolor: gridColor, font: { color: textColor } },
-            yaxis: { title: 'Max CHT (°F)', gridcolor: gridColor, font: { color: textColor } },
-            paper_bgcolor: 'transparent',
-            plot_bgcolor: 'transparent',
-            margin: { l: 60, r: 40, t: 80, b: 50 },
-            legend: { orientation: 'h', x: 0.5, xanchor: 'center', y: 1.15, font: { color: textColor } }
-        };
+        const layout = buildEngineLayout(
+            'Max CHT vs. Density Altitude (Color-Coded by True Airspeed)',
+            'Max CHT vs. Density Altitude<br>(Color: True Airspeed)',
+            'Density Altitude (feet)',
+            'Max CHT (°F)'
+        );
 
-        Plotly.newPlot(div, [traceDA], layout, { responsive: true });
+        Plotly.newPlot(div, [traceDA], layout, plotConfig);
 
     } else if (tabKey === 'cylinders') {
         // --- TAB 3: Individual Cylinder Balance (CHT 1-4) ---
@@ -2545,17 +2562,14 @@ function renderEngineHealthTab(tabKey) {
         const traceC3 = { x: dates, y: c3, mode: 'lines+markers', name: 'CHT 3', line: { color: '#ff5500', width: 2 }, marker: { size: 6 } };
         const traceC4 = { x: dates, y: c4, mode: 'lines+markers', name: 'CHT 4', line: { color: '#9d4edd', width: 2 }, marker: { size: 6 } };
 
-        const layout = {
-            title: { text: 'Individual Cylinder Head Temperatures (CHT 1, 2, 3, 4) Across Flights', y: 0.96, x: 0.5, xanchor: 'center', font: { color: textColor, size: 15 } },
-            xaxis: { title: 'Flight Date', gridcolor: gridColor, font: { color: textColor } },
-            yaxis: { title: 'Temperature (°F)', gridcolor: gridColor, font: { color: textColor } },
-            paper_bgcolor: 'transparent',
-            plot_bgcolor: 'transparent',
-            margin: { l: 60, r: 40, t: 80, b: 50 },
-            legend: { orientation: 'h', x: 0.5, xanchor: 'center', y: 1.15, font: { color: textColor } }
-        };
+        const layout = buildEngineLayout(
+            'Individual Cylinder Head Temperatures (CHT 1, 2, 3, 4) Across Flights',
+            'Cylinder Head Temps<br>(CHT 1–4 Across Flights)',
+            'Flight Date',
+            'Temperature (°F)'
+        );
 
-        Plotly.newPlot(div, [traceC1, traceC2, traceC3, traceC4], layout, { responsive: true });
+        Plotly.newPlot(div, [traceC1, traceC2, traceC3, traceC4], layout, plotConfig);
 
     } else if (tabKey === 'power') {
         // --- TAB 4: Engine Power & Fuel Flow ---
@@ -2588,17 +2602,14 @@ function renderEngineHealthTab(tabKey) {
             hoverinfo: 'text'
         };
 
-        const layout = {
-            title: { text: 'Cylinder Head & Oil Temperature vs. Engine Percent Power (%)', y: 0.96, x: 0.5, xanchor: 'center', font: { color: textColor, size: 15 } },
-            xaxis: { title: 'Percent Power (%)', gridcolor: gridColor, font: { color: textColor } },
-            yaxis: { title: 'Temperature (°F)', gridcolor: gridColor, font: { color: textColor } },
-            paper_bgcolor: 'transparent',
-            plot_bgcolor: 'transparent',
-            margin: { l: 60, r: 40, t: 80, b: 50 },
-            legend: { orientation: 'h', x: 0.5, xanchor: 'center', y: 1.15, font: { color: textColor } }
-        };
+        const layout = buildEngineLayout(
+            'Cylinder Head & Oil Temperature vs. Engine Percent Power (%)',
+            'CHT & Oil Temp vs.<br>Engine Percent Power (%)',
+            'Percent Power (%)',
+            'Temperature (°F)'
+        );
 
-        Plotly.newPlot(div, [traceCHT, traceOil], layout, { responsive: true });
+        Plotly.newPlot(div, [traceCHT, traceOil], layout, plotConfig);
 
     } else if (tabKey === 'summary') {
         // --- TAB 5: Diagnostic Summary Cards ---

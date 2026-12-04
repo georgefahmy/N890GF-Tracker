@@ -14,6 +14,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/static/icons/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/static/icons/favicon-16x16.png">
     <link rel="manifest" href="/static/icons/site.webmanifest">
+    <link rel="stylesheet" href="{{ url_for('static', filename='duo_layout.css') }}">
     {% include 'dark_mode.html' %}
     <style>
         html, body {
@@ -1292,11 +1293,15 @@
             }
 
             html.duo-side-rail-right .mobile-bottom-sheet {
-                padding-right: max(env(safe-area-inset-right, 0px), var(--duo-rail-inset, 0px));
+                left: 0;
+                right: max(env(safe-area-inset-right, 0px), var(--duo-rail-inset, 0px));
+                padding-right: 0;
             }
 
             html.duo-side-rail-left .mobile-bottom-sheet {
-                padding-left: max(env(safe-area-inset-left, 0px), var(--duo-rail-inset, 0px));
+                right: 0;
+                left: max(env(safe-area-inset-left, 0px), var(--duo-rail-inset, 0px));
+                padding-left: 0;
             }
 
             html.duo-side-rail-right #copyToast {
@@ -1307,15 +1312,15 @@
                 flex-direction: column;
                 justify-content: center;
                 align-items: stretch;
-                top: max(185px, 28dvh);
-                bottom: max(16px, env(safe-area-inset-bottom, 0px));
+                top: max(230px, 38dvh);
+                bottom: max(12px, env(safe-area-inset-bottom, 0px));
                 width: var(--duo-rail-width, 58px);
                 max-width: none;
                 height: fit-content;
-                max-height: calc(100dvh - max(185px, 28dvh) - max(16px, env(safe-area-inset-bottom, 0px)));
+                max-height: calc(100dvh - max(230px, 38dvh) - max(12px, env(safe-area-inset-bottom, 0px)));
                 margin: auto 0;
-                padding: 8px 4px;
-                gap: 6px;
+                padding: 6px 4px;
+                gap: 4px;
                 border-radius: 28px;
                 overflow-y: auto;
                 scrollbar-width: none;
@@ -1338,9 +1343,9 @@
             html.duo-side-rail #mobile-tracker-bar .mobile-tracker-btn {
                 width: 100%;
                 min-width: 44px;
-                min-height: 48px;
+                min-height: 44px;
                 flex: 0 0 auto;
-                padding: 6px 2px;
+                padding: 4px 2px;
                 border-radius: 18px;
                 gap: 2px;
             }

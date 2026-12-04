@@ -1314,8 +1314,9 @@ class TestResponsivePages:
 
         node_bin = shutil.which("node")
         if node_bin:
-            proc = subprocess.run([node_bin, "-c", "static/duo_layout.js"], capture_output=True, text=True)
-            assert proc.returncode == 0, f"JS syntax error in static/duo_layout.js: {proc.stderr}"
+            for js_path in ["static/duo_layout.js", "static/analyzer.js", "static/multi_stats.js"]:
+                proc = subprocess.run([node_bin, "-c", js_path], capture_output=True, text=True)
+                assert proc.returncode == 0, f"JS syntax error in {js_path}: {proc.stderr}"
 
         with app.app_context():
             js_res = auth_client.get("/static/duo_layout.js")
@@ -1331,10 +1332,14 @@ class TestResponsivePages:
             duo_css = duo_css_res.data.decode("utf-8")
             assert ".duo-side-dock" in duo_css
             assert ".duo-bottom-sheet" in duo_css
+            assert "html.duo-side-rail-right .modal" in duo_css
+            assert "html.duo-side-rail .modal-dialog" in duo_css
+            assert "38dvh" in duo_css
 
             index_res = auth_client.get("/")
             assert index_res.status_code == 200
             index_html = index_res.data.decode("utf-8")
+            assert "duo_layout.css" in index_html
             assert "duo_layout.js" in index_html
             assert "duo-side-rail-right" in index_html
             assert "duo-side-rail-left" in index_html
@@ -1357,12 +1362,16 @@ class TestResponsivePages:
                 assert "duo_layout.js" in page_html, f"Missing duo_layout.js on {path}"
                 assert rail_id in page_html, f"Missing {rail_id} on {path}"
                 assert sheet_id in page_html, f"Missing {sheet_id} on {path}"
+                if path == "/multi_flight_stats":
+                    assert 'class="modal-dialog modal-xl modal-dialog-centered" style="max-width: 96vw !important;' not in page_html
 
             css_res = auth_client.get("/static/aerofuel/css/style.css")
             assert css_res.status_code == 200
             css = css_res.data.decode("utf-8")
             assert "duo-side-rail-right" in css
             assert "duo-side-rail-left" in css
+            assert "html.duo-side-rail-right .modal-backdrop" in css
+            assert "html.duo-side-rail-right #radar-sidebar" in css
 
     def test_skyart_and_wiring_removed(self, app, auth_client):
         with app.app_context():

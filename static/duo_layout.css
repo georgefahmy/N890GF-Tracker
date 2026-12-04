@@ -9,19 +9,19 @@
     html.duo-side-rail .duo-side-dock {
         display: flex !important;
         position: fixed;
-        top: max(185px, 28dvh);
-        bottom: max(16px, env(safe-area-inset-bottom, 0px));
+        top: max(230px, 38dvh);
+        bottom: max(12px, env(safe-area-inset-bottom, 0px));
         width: var(--duo-rail-width, 58px);
         max-width: none;
         height: fit-content;
-        max-height: calc(100dvh - max(185px, 28dvh) - max(16px, env(safe-area-inset-bottom, 0px)));
+        max-height: calc(100dvh - max(230px, 38dvh) - max(12px, env(safe-area-inset-bottom, 0px)));
         margin: auto 0;
         z-index: 1045;
         flex-direction: column;
         justify-content: center;
         align-items: stretch;
-        gap: 6px;
-        padding: 8px 4px;
+        gap: 4px;
+        padding: 6px 4px;
         background: rgba(15, 23, 42, 0.9);
         backdrop-filter: blur(20px);
         -webkit-backdrop-filter: blur(20px);
@@ -56,9 +56,9 @@
         gap: 2px;
         width: 100%;
         min-width: 44px;
-        min-height: 46px;
+        min-height: 44px;
         flex: 0 0 auto;
-        padding: 5px 2px;
+        padding: 4px 2px;
         border: none;
         border-radius: 18px;
         background: transparent;
@@ -158,11 +158,15 @@
     }
 
     html.duo-side-rail-right .duo-bottom-sheet {
-        padding-right: max(env(safe-area-inset-right, 0px), var(--duo-rail-inset, 0px));
+        left: 0;
+        right: max(env(safe-area-inset-right, 0px), var(--duo-rail-inset, 0px));
+        padding-right: 0;
     }
 
     html.duo-side-rail-left .duo-bottom-sheet {
-        padding-left: max(env(safe-area-inset-left, 0px), var(--duo-rail-inset, 0px));
+        right: 0;
+        left: max(env(safe-area-inset-left, 0px), var(--duo-rail-inset, 0px));
+        padding-left: 0;
     }
 
     html.duo-side-rail .duo-bottom-sheet.active {
@@ -289,5 +293,63 @@
         background: rgba(56, 189, 248, 0.18);
         border-color: #38bdf8;
         color: #ffffff;
+    }
+
+    /* Universal Bootstrap Modal & Dropdown Clearance on iPhone Duo */
+    html.duo-side-rail-right .modal {
+        padding-left: 0 !important;
+        padding-right: max(env(safe-area-inset-right, 0px), var(--duo-rail-inset, 0px)) !important;
+    }
+
+    html.duo-side-rail-left .modal {
+        padding-right: 0 !important;
+        padding-left: max(env(safe-area-inset-left, 0px), var(--duo-rail-inset, 0px)) !important;
+    }
+
+    html.duo-side-rail .modal-dialog {
+        width: auto !important;
+        max-width: calc(100dvw - var(--duo-rail-inset, 0px) - 16px) !important;
+        margin: 0.5rem auto !important;
+    }
+
+    html.duo-side-rail .modal-content {
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    html.duo-side-rail .modal-header {
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        padding: 0.7rem 0.85rem;
+    }
+
+    html.duo-side-rail .modal-header .modal-title {
+        font-size: 0.98rem;
+        line-height: 1.25;
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    html.duo-side-rail .modal-header .btn-close {
+        flex-shrink: 0;
+        min-width: 32px;
+        min-height: 32px;
+        margin-left: auto;
+    }
+
+    html.duo-side-rail .modal-body {
+        padding: 0.75rem;
+    }
+
+    html.duo-side-rail .modal-footer {
+        padding: 0.5rem 0.75rem;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+    }
+
+    html.duo-side-rail .tools-dropdown-menu,
+    html.duo-side-rail .stats-dropdown-menu {
+        max-width: calc(100dvw - var(--duo-rail-inset, 0px) - 20px) !important;
     }
 }

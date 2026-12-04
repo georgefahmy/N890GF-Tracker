@@ -73,7 +73,8 @@
             }
         }
         @media (min-width: 992px) {
-            #allAirspeedCalsModal .modal-dialog {
+            #allAirspeedCalsModal .modal-dialog,
+            #engineHealthModal .modal-dialog {
                 max-width: 96vw !important;
                 width: 96vw !important;
             }
@@ -386,10 +387,13 @@
     <div class="modal fade" id="allAirspeedCalsModal" tabindex="-1" aria-labelledby="allAirspeedCalsModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content shadow-lg">
-                <div class="modal-header bg-primary text-white d-flex justify-content-between align-items-center">
-                    <h5 class="modal-title fw-bold mb-0" id="allAirspeedCalsModalLabel">
-                        ✈️ Airspeed Calibration Comparative Analysis
-                    </h5>
+                <div class="modal-header bg-primary text-white d-flex flex-column align-items-stretch gap-2">
+                    <div class="d-flex justify-content-between align-items-start gap-2 w-100">
+                        <h5 class="modal-title fw-bold mb-0" id="allAirspeedCalsModalLabel">
+                            ✈️ Airspeed Calibration Comparative Analysis
+                        </h5>
+                        <button type="button" class="btn-close btn-close-white flex-shrink-0" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
                     <div class="d-flex align-items-center gap-2 flex-wrap">
                         <button class="btn btn-outline-light btn-sm fw-bold shadow-sm" onclick="toggleAirspeedCalMap()">
                             <i class="bi bi-geo-alt-fill"></i> 🗺️ Interactive Track Map
@@ -400,7 +404,6 @@
                         <button class="btn btn-outline-light btn-sm fw-bold shadow-sm" onclick="toggleAirspeedPowerRatioPlot()">
                             <i class="bi bi-calendar-event"></i> 📊 Plot TAS / Power vs Date
                         </button>
-                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                 </div>
                 <div class="modal-body p-3">
@@ -537,7 +540,7 @@
 
     <!-- ENGINE HEALTH & COOLING TRENDS MODAL -->
     <div class="modal fade" id="engineHealthModal" tabindex="-1" aria-labelledby="engineHealthModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-xl modal-dialog-centered" style="max-width: 96vw !important; width: 96vw !important;">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
             <div class="modal-content shadow-lg border-0">
                 <div class="modal-header bg-dark text-white d-flex justify-content-between align-items-center">
                     <div class="d-flex align-items-center gap-2">

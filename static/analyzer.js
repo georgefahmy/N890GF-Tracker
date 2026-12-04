@@ -437,7 +437,7 @@ function addPlot() {
 
     // Construct the HTML for the dynamic plot card
     card.innerHTML = `
-        <div class="card-header border-bottom-0 pt-3 pb-0 px-4">
+        <div class="card-header border-bottom-0 pt-3 pb-0 px-3 px-md-4">
             <div class="row align-items-center g-2">
                 <div class="col-md">
                     <label class="form-label text-primary fw-bold mb-1 small">Left Axis Signal</label>
@@ -447,7 +447,7 @@ function addPlot() {
                     <label class="form-label text-danger fw-bold mb-1 small">Right Axis Signal</label>
                     <select class="form-select border-danger right-signal-select" data-plot-id="${plotId}"></select>
                 </div>
-                <div class="col-md-auto mt-2 mt-md-0 d-flex justify-content-end align-items-end flex-nowrap gap-2">
+                <div class="col-md-auto mt-2 mt-md-0 d-flex justify-content-start justify-content-md-end align-items-end flex-wrap flex-md-nowrap gap-2">
                     <div class="plot-toggle-item me-1" title="Toggle selection mode to calculate math operations on selected region">
                         <label class="form-check-label text-nowrap" for="selectionMode-${plotId}">Selection Mode</label>
                         <div class="form-check form-switch">
@@ -488,7 +488,7 @@ function addPlot() {
                 </div>
             </div>
         </div>
-        <div class="card-body px-4 pb-4 pt-3">
+        <div class="card-body px-3 px-md-4 pb-3 pb-md-4 pt-3">
 
             <div class="mb-3 p-2 border rounded filter-section d-none" id="filter-section-${plotId}">
                 <div class="d-flex justify-content-between align-items-center mb-2">

@@ -3333,15 +3333,15 @@ html, body {
     flex-direction: column;
     justify-content: center;
     align-items: stretch;
-    top: max(185px, 28dvh);
-    bottom: max(16px, env(safe-area-inset-bottom, 0px));
+    top: max(230px, 38dvh);
+    bottom: max(12px, env(safe-area-inset-bottom, 0px));
     width: var(--duo-rail-width, 58px);
     max-width: none;
     height: fit-content;
-    max-height: calc(100dvh - max(185px, 28dvh) - max(16px, env(safe-area-inset-bottom, 0px)));
+    max-height: calc(100dvh - max(230px, 38dvh) - max(12px, env(safe-area-inset-bottom, 0px)));
     margin: auto 0;
-    padding: 8px 4px;
-    gap: 6px;
+    padding: 6px 4px;
+    gap: 4px;
     border-radius: 28px;
     overflow-y: auto;
     scrollbar-width: none;
@@ -3364,10 +3364,10 @@ html, body {
   html.duo-side-rail #mobile-action-bar .mobile-bar-btn {
     width: 100%;
     min-width: 44px;
-    min-height: 46px;
+    min-height: 44px;
     height: auto;
     flex: 0 0 auto;
-    padding: 5px 2px;
+    padding: 4px 2px;
     border-radius: 18px;
     gap: 2px;
   }
@@ -3398,6 +3398,73 @@ html, body {
 
   html.duo-side-rail #fuel-legend-hud {
     bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* iPhone Duo Safe-Area Clearance for Modals, Drawers & Search Dropdown */
+  html.duo-side-rail-right .modal-backdrop {
+    box-sizing: border-box;
+    padding: 10px max(12px, env(safe-area-inset-right, 0px), calc(var(--duo-rail-inset, 0px) + 6px)) 10px 10px;
+  }
+
+  html.duo-side-rail-left .modal-backdrop {
+    box-sizing: border-box;
+    padding: 10px 10px 10px max(12px, env(safe-area-inset-left, 0px), calc(var(--duo-rail-inset, 0px) + 6px));
+  }
+
+  html.duo-side-rail .modal-card {
+    width: 100%;
+    max-width: 100%;
+    max-height: 90dvh;
+  }
+
+  html.duo-side-rail .modal-header {
+    padding: 12px 14px;
+    gap: 8px;
+  }
+
+  html.duo-side-rail .modal-footer {
+    padding: 10px 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  html.duo-side-rail .external-links {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  html.duo-side-rail-right #radar-sidebar,
+  html.duo-side-rail-right #radius-control-hud,
+  html.duo-side-rail-right .nav-controls.mobile-drawer,
+  html.duo-side-rail-right #map-wrapper > .nav-controls {
+    left: 0;
+    right: max(env(safe-area-inset-right, 0px), var(--duo-rail-inset, 0px));
+    width: auto;
+    max-width: none;
+  }
+
+  html.duo-side-rail-left #radar-sidebar,
+  html.duo-side-rail-left #radius-control-hud,
+  html.duo-side-rail-left .nav-controls.mobile-drawer,
+  html.duo-side-rail-left #map-wrapper > .nav-controls {
+    right: 0;
+    left: max(env(safe-area-inset-left, 0px), var(--duo-rail-inset, 0px));
+    width: auto;
+    max-width: none;
+  }
+
+  html.duo-side-rail-right #search-dropdown,
+  html.duo-side-rail-right #fuel-legend-hud {
+    left: 12px;
+    right: max(12px, env(safe-area-inset-right, 0px), calc(var(--duo-rail-inset, 0px) + 8px));
+    width: auto;
+  }
+
+  html.duo-side-rail-left #search-dropdown,
+  html.duo-side-rail-left #fuel-legend-hud {
+    right: 12px;
+    left: max(12px, env(safe-area-inset-left, 0px), calc(var(--duo-rail-inset, 0px) + 8px));
+    width: auto;
   }
 
   /* 8. Mobile Drawer Backdrop Overlay */
