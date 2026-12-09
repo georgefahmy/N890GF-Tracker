@@ -148,6 +148,10 @@ login_success_logger = _create_logger("login_success", "login_success.log")
 login_failure_logger = _create_logger("login_failure", "login_failure.log")
 login_security_logger = _create_logger("login_security", "login_security.log")
 
+from src.admin_insights import create_admin_insights_blueprint
+
+app.register_blueprint(create_admin_insights_blueprint(db_path, LOG_DIR))
+
 
 app.config["SESSION_PERMANENT"] = False
 app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(days=30)
